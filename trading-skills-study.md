@@ -381,3 +381,74 @@ market_order = trading_client.submit_order(order_data=market_order_data)
 - `alpaca-trade-api` does not contain the code he imports, and `alpaca-py` does (both packages opened, 2026-12-26).
   The old package's own page says to move to `alpaca-py`.
 - The code itself has not been run.
+
+---
+
+## Case 9: Build a Trading Bot With Claude Code (full tutorial)
+
+- **Source:** https://www.youtube.com/watch?v=y_bsjZThP0o (AI Pathways, 34 minutes, 2026-04-10)
+- **What it is:** a full Python bot built with Claude Code in 8 steps, on an Alpaca paper account. It holds more or less stock depending on how calm the market is.
+- **Studied from:** the full captions, one picture every 12 seconds, and sharp close-ups of the prompts and results
+
+| # | Part | Job it claims to do | Shown in the video? |
+|---|---|---|---|
+| 1 | Brain | Names the market type: crash, bear, neutral, bull or euphoria | Yes: "BEAR, 100% confidence" for SPY |
+| 2 | Allocation | Decides how much money to invest for each market type | Partly: a dry run (a test with no orders) approved 4 of 10 stocks |
+| 3 | Backtest | Tests the strategy on past prices it has not seen | No: the code is built, but no result is shown |
+| 4 | Safety | Cuts trade sizes or stops the bot after losses | Partly: its tests pass, but it is not shown stopping a real loss |
+| 5 | Broker | Sends orders to Alpaca | Partly: one Nvidia test order, asked for by hand, accepted but not filled (market closed) |
+| 6 | Main loop | Runs everything by itself on every new price bar | No: built and tested, but no automatic trade is shown |
+| 7 | Dashboard | Shows the account, market type and risk | Yes |
+
+**How it works:** new price -> market type -> how much to invest -> safety check -> order -> dashboard
+
+**Allocation rules:**
+
+| Market | Invested | Stop loss |
+|---|---|---|
+| Calm | 95%, with 1.25x borrowed money | Higher of: price - 3 ATR, or 50-day average - 0.5 ATR |
+| Medium, price above the 50-day average | 95% | 50-day average - 0.5 ATR |
+| Medium, price below the 50-day average | 60% | 50-day average - 0.5 ATR |
+| Wild | 60% | 50-day average - 1 ATR |
+
+**Safety rules (the most useful part for our bot):**
+
+| When | What the bot does |
+|---|---|
+| Down 2% in a day | Cut all sizes in half for the day |
+| Down 3% in a day | Close everything, stop for the day |
+| Down 5% in a week | Cut all sizes in half for the week |
+| Down 7% in a week | Close everything, stop for the week |
+| Down 10% from the highest point | Stop completely and write `trading_halted.lock`. A person must delete the file to restart |
+
+- Every trade needs a stop loss. Risk at most 1% of the account per trade.
+- At most 15% in one stock, 5 open positions, 20 trades a day, 80% invested in total.
+- Moves with a stock already held (correlation): above 0.70 half size, above 0.85 no trade.
+- Same stock and direction again within 60 seconds: blocked.
+- A stop loss may only move closer, never further away.
+- If the price data stops: no new trades, but the stop losses stay active.
+- On start: compare its own records with the real positions at Alpaca.
+- The safety part works separately from the strategy and can refuse any trade.
+
+**Good habits shown:** build one part at a time with tests, keep the keys in `.env` and never in the chat, never use
+future prices in a backtest, and paper trade for at least a month.
+
+**What to watch out for:**
+- **"134 tests pass" means the code runs as written.** It does not show that the strategy works.
+- **The stop loss rule can clash with the strategy.** The stop comes from the 50-day average. When the price is well
+  below that average, the stop is above the price. In the dry run, 6 of 10 stocks were rejected for this reason.
+- **The backtest leaves out the stop losses.** The prompt says "stops are for live trading only", so the backtest
+  does not test the same bot.
+- **The limits do not match.** The strategy wants 95% invested, but the safety part allows 80% in total and 15% per stock.
+- **The "trades" on the first dashboard are not live trades.** They are dated May 2024, in a video from April 2026,
+  with 0 open positions.
+- **100% confidence is only the model's own number.** It does not mean the label is right.
+
+**Words to know:**
+- **Regime:** the type of market, such as calm or wild.
+- **Hidden Markov model (HMM):** maths that guesses the market type from price and volume. It does not predict prices.
+- **ATR:** how much a stock usually moves in a day.
+- **Circuit breaker:** a rule that stops trading after a set loss.
+
+**Checked so far:** nothing has been run. The full prompts are in his community (Skool), but most of the text is
+readable in the video.
