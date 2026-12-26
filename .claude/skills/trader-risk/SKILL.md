@@ -68,7 +68,8 @@ batch that is fine order by order but breaks a limit together is caught.
 | size | (entries) under `min_order_usd` or over `max_order_usd` |
 | position | (entries) the stock would be over `max_position_pct` of the account |
 | cash | (entries) the buy would leave less than the cash buffer, or need margin |
-| stop | (entries) no stop while `require_stop` is true (a bracket `stop_loss_stop_price`, or the order's plan stop); a stop on the wrong side of the entry |
+| stop | (entries) no stop while `require_stop` is true (a bracket `stop_loss_stop_price`, or the order's plan stop); a stop on the wrong side of the entry; a market or limit entry when the current price is already at or through the stop |
+| price | (entries) a market or limit entry with a stop but no current price: missing from `trader/prices.json`, or older than 15 minutes |
 | loss | (entries) qty x (entry minus stop) over `max_loss_per_trade_usd` |
 | reward:risk | (entries) (target minus entry) / (entry minus stop) under `min_reward_risk` |
 | daily loss | (entries) the max losses at the stops of today's entries, plus this one, over `max_daily_loss_usd` |
@@ -83,8 +84,9 @@ How the numbers work:
 - **The entry it measures from**: the limit price for a limit order. For a
   market order, the HIGHER of the plan's entry and a fresh price from
   `trader/prices.json` (under 15 minutes old). A plan written at 10:15 cannot
-  understate the risk at 10:55 after the price ran up. An older price is not
-  used, and it says so.
+  understate the risk at 10:55 after the price ran up.
+- **Whether the stop still holds** is judged on the current price only, never
+  on the plan's entry. No current price under 15 minutes old: BLOCK.
 - **Daily loss** counts the full max loss of every entry placed today, win or
   lose, as trader-broker logged it. Three full-size trades use up a $150 day.
 - **The window** is New York time, worked out in the tool (daylight saving
@@ -104,7 +106,7 @@ not at the broker, a price too old to use, an early close today.
 
 ## Steps
 
-1. If the price may have moved since the plan, refresh it first
+1. Always refresh the price first: without a current one, an entry is blocked
    (trader-alerts: `alerts.py quote TSLA --write`).
 2. Run `check.py`. Exit code 0 means every order passed, 1 means at least one
    was blocked.

@@ -38,7 +38,11 @@ What blocks an entry (on top):
                 placed today (trader/state/broker.json)
   daily limit   max_orders_per_day orders placed today
   stop          no stop while "require_stop": true (a bracket stop_loss_stop_price
-                or the order's plan stop); a stop on the wrong side of the entry
+                or the order's plan stop); a stop on the wrong side of the entry;
+                a market or limit entry when the current price is already at or
+                through the stop
+  price         a market or limit entry with a stop but no current price: missing
+                from trader/prices.json, or older than 15 minutes
   loss          qty x (entry - stop) over max_loss_per_trade_usd. The entry is
                 the limit price for a limit order, else the HIGHER of the plan's
                 entry and a fresh price (under 15 minutes old), so a stale plan
@@ -580,6 +584,16 @@ def check(orders, cfg, portfolio=None, prices=None, state=None, today=None, now=
             if stop and not leg_stop:
                 warns.append("the stop %s is in the plan only, not at the broker: set a stop alert "
                              "(trader-alerts: alerts.py add --from-plan)" % _p(stop))
+            # The loss below is measured from the higher price; whether the stop still holds
+            # is judged on the current price only. A stop / stop_limit entry is still waiting.
+            if stop and typ in ("market", "limit"):
+                if live is None:
+                    later.append("price: no current price for %s (missing, or older than %d minutes), so the "
+                                 "stop cannot be checked: run trader-alerts: alerts.py quote %s --write"
+                                 % (sym, FRESH_MINUTES, sym))
+                elif (long and live <= stop + 1e-9) or (not long and live >= stop - 1e-9):
+                    later.append("stop: the current price %s is already at or %s the stop %s"
+                                 % (_p(live), "below" if long else "above", _p(stop)))
             if not stop:
                 if c.get("require_stop", True):
                     later.append("stop: no stop. Every entry needs one (\"require_stop\": true): a bracket "
