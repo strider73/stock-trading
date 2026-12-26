@@ -1,0 +1,64 @@
+# Stock Trading Project
+
+Read this first. It is the shared progress file for every Claude session in this folder.
+Update "Progress" and "Next steps" when a step is finished, then commit.
+
+## Goal
+
+1. Study AI trading skills and write down what each one claims to do.
+2. Validate that each skill does the job it claims. This does not mean proving that it makes money.
+3. Build a day trading bot from the Day Trader Skill and the Alpaca MCP, with **virtual money only**.
+
+## Files
+
+| Path | What it is |
+|---|---|
+| `trading-skills-study.md` | The 7 cases studied so far, with claims, prompts and what was checked |
+| `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
+| `trader/` | Settings and practice trades. Not created yet. Ignored by git |
+
+## Progress (2026-12-26)
+
+- [x] 7 cases studied
+- [x] Day Trader Skill installed in this project only
+- [x] Local git started. No GitHub remote
+- [x] Stop loss bug fixed in `trader-risk/check.py` (commit 811a397) and tested
+- [x] Alpaca account created by the user
+- [x] Alpaca MCP 2.4.1 downloaded; it starts
+- [ ] Alpaca MCP connected: the user must enter the paper keys in their own Terminal
+- [ ] `trader/config.json` created
+- [ ] Skills validated on live market data: none yet
+
+## The stop loss fix
+
+- The **higher** of the planned price and the current price is used only to calculate the possible loss.
+- The **current price** decides whether to buy. At or below the stop: BLOCK.
+- No current price, or one older than 15 minutes: BLOCK. Refresh it first with `alerts.py quote SYMBOL --write`.
+- Tested with plan 364.18 and stop 358.32: PASS at 364.18 and 360; BLOCK at 358.32, 358, 350 and with no price.
+- 19 of the author's risk and broker tests now fail, because they give no current price. They are not in this
+  repo. Update them if we add the tests here.
+
+## Next steps
+
+1. Connect the Alpaca MCP (local scope, `ALPACA_PAPER_TRADE=true`). First check: read the account balance only.
+2. Create `trader/config.json` from `trader-budget/config.example.json`. The user has not confirmed the limits yet.
+3. Validate the skills one by one, scanner first. Also measure how old its prices are.
+4. On the paper account, test that the stop loss order really sells.
+5. Design the bot. Offer a process diagram (`/chart`) before building.
+
+## Known problems, not fixed
+
+- Early-close days: a 12:00 entry cutoff becomes 09:00 (`trader-risk`), and the "flat by close" alert rings at
+  09:55 instead of 12:55 (`trader-alerts`). Next early close: 2027-11-26.
+- `trader-entry` treats an opening range with missing bars as complete.
+- `trader-broker` needs the user's yes for every order and must not run from a scheduled task. A bot needs
+  new rules for this, for the paper account only. Not designed yet.
+
+## Rules
+
+- Paper trading only. Never switch to live trading.
+- Never ask for, print or commit API keys. The user enters them outside the chat.
+- Place no order, not even a paper one, without the user's yes.
+- Explain a change and get a yes before making it. Mark facts and guesses.
+- Explain with one example and the same numbers. Say the main point first.
+- More than one session may work here: run `git status` and `git log` before editing, and commit small changes.
