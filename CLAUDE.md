@@ -13,13 +13,13 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 
 | Path | What it is |
 |---|---|
-| `trading-skills-study.md` | The 7 cases studied so far, with claims, prompts and what was checked |
+| `trading-skills-study.md` | The 8 cases studied so far, with claims, prompts and what was checked |
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 ## Progress (2026-12-26)
 
-- [x] 7 cases studied
+- [x] 8 cases studied
 - [x] Day Trader Skill installed in this project only
 - [x] Local git started. No GitHub remote
 - [x] Stop loss bug fixed in `trader-risk/check.py` (commit 811a397) and tested

@@ -334,3 +334,50 @@ so I can confirm it looks right.
 - **Option:** a contract to buy (call) or sell (put) a stock at a fixed price until a set date.
 
 **Checked so far:** nothing has been run. Bots 1 and 3 have clear rules, so we can build and test them on a paper account.
+
+---
+
+## Case 8: Alpaca Python Trading Tutorial (video)
+
+- **Source:** https://www.youtube.com/watch?v=6MShnMgA9JY (Jonjo Wadwa, 5 minutes, 2026-02-04)
+- **What it is:** a beginner lesson in the Python code that talks to Alpaca, on a paper account. No AI is used.
+- **Studied from:** the full captions and sharp pictures of the code
+
+| # | Skill | Job it claims to do | Shown in the video? |
+|---|---|---|---|
+| 1 | Connect | Python logs in to the paper account | Yes |
+| 2 | Read the account | Shows the account value and today's profit or loss | Yes |
+| 3 | Look up a stock | Shows the details of one stock or fund (QQQ) | Yes |
+| 4 | Place an order | Buys 5 shares of QQQ at the market price | Partly: Alpaca accepted the order, but it was not filled yet |
+| 5 | Trading bot (in the title) | Decides and trades by itself | No: there is no strategy, loop, schedule or stop loss |
+
+**The code, as seen on screen:**
+
+```python
+from alpaca.trading.client import TradingClient
+trading_client = TradingClient(api_key, secret_key, paper=True)
+
+account = trading_client.get_account()   # heard in the captions, not seen in a close-up
+balance_change = float(account.equity) - float(account.last_equity)
+qqq_asset = trading_client.get_asset('QQQ')
+
+from alpaca.trading.requests import MarketOrderRequest
+from alpaca.trading.enums import OrderSide, TimeInForce
+market_order_data = MarketOrderRequest(
+    symbol="QQQ",
+    qty=5,
+    side=OrderSide.BUY,
+    time_in_force=TimeInForce.DAY
+)
+market_order = trading_client.submit_order(order_data=market_order_data)
+```
+
+**What to watch out for:**
+- **He says to install the wrong package.** He says `alpaca-trade-api`, but his code needs `alpaca-py`.
+- **"Submitted" does not mean "bought".** His order shows `filled_qty: 0`, because the US market was still closed.
+- **The order has no stop loss.**
+
+**Checked so far:**
+- `alpaca-trade-api` does not contain the code he imports, and `alpaca-py` does (both packages opened, 2026-12-26).
+  The old package's own page says to move to `alpaca-py`.
+- The code itself has not been run.
