@@ -1,0 +1,9 @@
+# local tool state
+.omc/
+__pycache__/
+.DS_Store
+
+# secrets and personal trading data
+.env
+.env.*
+trader/
