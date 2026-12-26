@@ -15,7 +15,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 |---|---|
 | `trading-skills-study.md` | The 7 cases studied so far, with claims, prompts and what was checked |
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
-| `trader/` | Settings and practice trades. Not created yet. Ignored by git |
+| `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 ## Progress (2026-12-26)
 
@@ -26,7 +26,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 - [x] Alpaca account created by the user
 - [x] Alpaca MCP 2.4.1 downloaded; it starts
 - [x] Alpaca MCP connected (local scope, paper): status Connected, $100,000 virtual cash read, no orders placed
-- [ ] `trader/config.json` created
+- [x] `trader/config.json` created with the example values, confirmed by the user. `sec_user_agent` is still the placeholder
 - [ ] Skills validated on live market data: none yet
 
 ## The stop loss fix
@@ -40,11 +40,9 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 
 ## Next steps
 
-1. Restart Claude Code once, so the session gets the Alpaca tools. Then read the balance through the MCP.
-2. Create `trader/config.json` from `trader-budget/config.example.json`. The user has not confirmed the limits yet.
-3. Validate the skills one by one, scanner first. Also measure how old its prices are.
-4. On the paper account, test that the stop loss order really sells.
-5. Design the bot. Offer a process diagram (`/chart`) before building.
+1. Validate the skills one by one, scanner first. Also measure how old its prices are.
+2. On the paper account, test that the stop loss order really sells.
+3. Design the bot. Offer a process diagram (`/chart`) before building.
 
 ## Known problems, not fixed
 
