@@ -25,7 +25,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 - [x] Stop loss bug fixed in `trader-risk/check.py` (commit 811a397) and tested
 - [x] Alpaca account created by the user
 - [x] Alpaca MCP 2.4.1 downloaded; it starts
-- [ ] Alpaca MCP connected: the user must enter the paper keys in their own Terminal
+- [x] Alpaca MCP connected (local scope, paper): status Connected, $100,000 virtual cash read, no orders placed
 - [ ] `trader/config.json` created
 - [ ] Skills validated on live market data: none yet
 
@@ -40,7 +40,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 
 ## Next steps
 
-1. Connect the Alpaca MCP (local scope, `ALPACA_PAPER_TRADE=true`). First check: read the account balance only.
+1. Restart Claude Code once, so the session gets the Alpaca tools. Then read the balance through the MCP.
 2. Create `trader/config.json` from `trader-budget/config.example.json`. The user has not confirmed the limits yet.
 3. Validate the skills one by one, scanner first. Also measure how old its prices are.
 4. On the paper account, test that the stop loss order really sells.
