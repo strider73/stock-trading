@@ -27,7 +27,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 - [x] Alpaca MCP 2.4.1 downloaded; it starts
 - [x] Alpaca MCP connected (local scope, paper): status Connected, $100,000 virtual cash read, no orders placed
 - [x] `trader/config.json` created with the example values, confirmed by the user. `sec_user_agent` is still the placeholder
-- [ ] Skills validated on live market data: none yet
+- [x] `trader-scanner` rules checked on past market data (Dec 23 and 24): 12 of 12 stocks match Alpaca, daily and breakout
+- [ ] Skills validated on live market data: none yet. For the scanner, the age of its live prices is still open
 
 ## The stop loss fix
 
@@ -40,7 +41,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 
 ## Next steps
 
-1. Validate the skills one by one, scanner first. Also measure how old its prices are.
+1. With the market open (from Mon 2026-12-28, 09:50 New York), measure how old the scanner's prices are. Then
+   validate the next skill, `trader-news`.
 2. On the paper account, test that the stop loss order really sells.
 3. Design the bot. Offer a process diagram (`/chart`) before building.
 
@@ -48,6 +50,9 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 
 - Early-close days: a 12:00 entry cutoff becomes 09:00 (`trader-risk`), and the "flat by close" alert rings at
   09:55 instead of 12:55 (`trader-alerts`). Next early close: 2027-11-26.
+- `trader-scanner`: a full-market `orb` scan took 19 minutes on 2026-12-26 (`SKILL.md` says about 4). Use a short list.
+- `trader-scanner`: `orb` keeps a stock on the list after it falls back under the range. Example: PLTR on Dec 23,
+  listed at 207.54 (10:00), but 206.61 at 10:15, under the range high of 207.24.
 - `trader-entry` treats an opening range with missing bars as complete.
 - `trader-broker` needs the user's yes for every order and must not run from a scheduled task. A bot needs
   new rules for this, for the paper account only. Not designed yet.
