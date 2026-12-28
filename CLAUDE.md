@@ -15,9 +15,13 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 |---|---|
 | `trading-skills-study.md` | The 9 cases studied so far, with claims, prompts and what was checked |
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
+| `trader-bot-sequence.excalidraw` | Bot proposal: what happens next |
+| `trader-bot-interaction.bpmn` | Bot proposal: who does what (Camunda) |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
-## Progress (2026-12-26)
+Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
+
+## Progress (2026-12-29)
 
 - [x] 9 cases studied
 - [x] Day Trader Skill installed in this project only
@@ -28,6 +32,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 - [x] Alpaca MCP connected (local scope, paper): status Connected, $100,000 virtual cash read, no orders placed
 - [x] `trader/config.json` created with the example values, confirmed by the user. `sec_user_agent` is still the placeholder
 - [x] `trader-scanner` rules checked on past market data (Dec 23 and 24): 12 of 12 stocks match Alpaca, daily and breakout
+- [x] `trader-scanner` daily scan run on the Raspberry Pi 5: 5,894 of 5,895 stocks, 196 matches, 3 min 9 s (one run)
+- [x] Bot proposal drawn as two charts, Notion note created. Nothing built. Open: short list rule, news rules, odds limit, where it runs
 - [ ] Skills validated on live market data: none yet. For the scanner, the age of its live prices is still open
 
 ## The stop loss fix
@@ -44,7 +50,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 1. With the market open (from Mon 2026-12-28, 09:50 New York), measure how old the scanner's prices are. Then
    validate the next skill, `trader-news`.
 2. On the paper account, test that the stop loss order really sells.
-3. Design the bot. Offer a process diagram (`/chart`) before building.
+3. Decide the open points of the bot proposal, then build it.
 
 ## Known problems, not fixed
 
