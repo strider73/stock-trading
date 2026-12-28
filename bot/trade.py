@@ -29,6 +29,7 @@ TARGET = "2R"
 MAX_SIGNAL_MIN = 5
 MAX_PRICE_AGE = 60
 EVERY = 20           # seconds between looks
+START = "09:45"      # New York time
 
 
 class Failed(Exception):
@@ -255,6 +256,10 @@ def main(argv=None):
     bot.say("DRY RUN, no orders. Watching %s. Skipped because of news: %s" % (
         ", ".join(symbols), ", ".join(sorted(skip)) or "none"))
     halt = os.path.join(HERE, "STOP")
+    if bot.ny().strftime("%H:%M") < START:
+        bot.say("Waiting until %s, when the range of the first 15 minutes is ready" % START)
+    while bot.ny().strftime("%H:%M") < START and not os.path.exists(halt):
+        time.sleep(5)
     while True:
         t0 = time.time()
         stop_now = os.path.exists(halt) or bool(a.until and bot.ny().strftime("%H:%M") >= a.until)

@@ -4,6 +4,7 @@
 short_list.py WATCHLIST CLOCK OUT   keep stocks with a strength pattern, take the most traded
 short_list.py --closed CLOCK        the market is closed today
 short_list.py --fail "REASON"       something went wrong
+short_list.py --add EMAIL "TEXT"      put a line on top of an email made before
 """
 import html
 import json
@@ -32,6 +33,10 @@ def pick(hits, size=SIZE):
 def main(a):
     if a[:1] == ["--fail"]:
         return say(False, "FAILED", "<p>%s</p>" % html.escape(a[1]))
+    if a[:1] == ["--add"]:
+        e = load(a[1])
+        e["html"] = "<p><b>%s</b></p>" % html.escape(a[2]) + e["html"]
+        return print(json.dumps(e))
     if a[:1] == ["--closed"]:
         c = load(a[1])
         return say(True, "market closed today", "<p>No scan. New York %s: %s. Next open: %s.</p>" % (

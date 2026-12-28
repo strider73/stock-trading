@@ -17,7 +17,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader-bot-sequence.excalidraw` | Bot plan: what happens next. Red border = not built yet |
 | `trader-bot-interaction.bpmn` | Bot plan: who does what (Camunda). Red = not built yet |
-| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `test_trade.py` = its tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
+| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
@@ -37,6 +37,8 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - [x] Bot proposal drawn as two charts, Notion note created. Nothing built. Open: short list rule, news rules, odds limit, where it runs
 - [x] Bot version 1 on Pi 1, run once by hand over SSH: works. n8n workflow `PQrXcUZuzoQ1wAfV` "Trading bot: daily scan - Mon-Fri 9am New York" created, **timer off**, not run in n8n yet. No orders, no keys, no AI in it
 - [x] `bot/trade.py` dry run built, 14 tests pass, first live start on Pi 1 on 2026-12-28 09:46 New York. Rules confirmed by the user: target 2R, average replay result above 0, 1 open trade at a time, 3 a day. Not started by n8n yet. Log on the Pi: `~/trading-bot/runs/trade-DATE/log.txt`. Emergency stop: create `~/trading-bot/STOP`
+- [x] n8n workflow `PQrXcUZuzoQ1wAfV` extended, **timer on** since 2026-12-29: 9:00 New York scan, then `run.sh` starts `trade.py` (dry run); 16:05 result email. No news check yet
+- [x] Yahoo price age, first 2.5 minutes on 2026-12-28: median 2.4 s, at most 12.5 s, no errors; a closed 5-minute bar is visible after 1 to 11 s; closes within 0.03% of Alpaca
 - [ ] Skills validated on live market data: none yet. For the scanner, the age of its live prices is still open
 
 ## The stop loss fix
@@ -48,12 +50,16 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - 19 of the author's risk and broker tests now fail, because they give no current price. They are not in this
   repo. Update them if we add the tests here.
 
-## Next steps
+## Next steps: missing for autonomous paper trading, one by one
 
-1. With the market open (from Mon 2026-12-28, 09:50 New York), measure how old the scanner's prices are. Then
-   validate the next skill, `trader-news`.
-2. On the paper account, test that the stop loss order really sells.
-3. Decide the open points of the bot proposal, then build it.
+1. [x] n8n starts the trading program and emails the result
+2. [ ] Claude news check. The user decides first which news means SKIP
+3. [ ] Alpaca paper keys on Pi 1. Needs the user's yes
+4. [ ] Order code: send the bracket order, at 15:55 cancel stop and target, then sell
+5. [ ] Test on the paper account that the stop really sells. Needs the user's yes
+6. [ ] Timer 2: separate check that everything is sold
+7. [ ] Restart after a crash or power cut
+8. [ ] The user's permission that the bot orders without a yes, paper account only
 
 ## Known problems, not fixed
 

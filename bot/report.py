@@ -1,0 +1,87 @@
+#!/usr/bin/env python3
+"""Trading bot: the result of the day, as one JSON line for the n8n email. Reads files only.
+
+report.py            today (New York)
+report.py --date D   another day
+"""
+import argparse
+import fcntl
+import html
+import json
+import os
+import sys
+
+import entry as E
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+T = "<table border=1 cellpadding=6 style='border-collapse:collapse'>%s</table>"
+
+
+def read(path, default):
+    if not os.path.exists(path):
+        return default
+    with open(path) as f:
+        return f.read()
+
+
+def is_running(path):
+    """trade.py holds this lock as long as it lives."""
+    if not os.path.exists(path):
+        return False
+    with open(path) as f:
+        try:
+            fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            return False
+        except OSError:
+            return True
+
+
+def build(run, day, running, halted):
+    """(ok, subject, html) from the files of one day."""
+    esc = html.escape
+    log = read(os.path.join(run, "log.txt"), "").strip().splitlines()
+    trades = [json.loads(x) for x in read(os.path.join(run, "trades.jsonl"), "").splitlines()]
+    done = json.loads(read(os.path.join(run, "done.json"), "{}"))
+    left = json.loads(read(os.path.join(run, "position.json"), "null"))
+    problems = []
+    if not log:
+        problems.append("The trading program did not run today.")
+    elif "FINISHED" not in log[-1]:
+        problems.append("The trading program is still running." if running else "The trading program stopped too early. Last line: " + log[-1])
+    if left:
+        problems.append("%s is still open in the practice run." % left["symbol"])
+    if halted:
+        problems.append("The STOP file is there: the bot does nothing until you remove it.")
+    total = sum(t["result"] for t in trades)
+    body = "".join("<p><b>WARNING: %s</b></p>" % esc(p) for p in problems)
+    body += "<p>Practice run, no orders were placed. %d trade(s), result <b>%+.2f$</b>.</p>" % (len(trades), total)
+    if trades:
+        body += T % ("<tr><th>Stock</th><th>Shares</th><th>Buy</th><th>Sell</th><th>Why</th><th>Result</th></tr>" + "".join(
+            "<tr><td>%s</td><td>%d</td><td>%.2f</td><td>%.2f</td><td>%s</td><td>%+.2f$</td></tr>" % (
+                esc(t["symbol"]), t["qty"], t["entry"], t["exit"], esc(t["why"]), t["result"]) for t in trades))
+    if done:
+        body += "<p>What happened to each stock:</p>" + T % "".join(
+            "<tr><td>%s</td><td>%s</td></tr>" % (esc(s), esc(w)) for s, w in done.items())
+    subject = "Trading bot: %s, %d practice trade(s), %+.2f$" % (day, len(trades), total)
+    return not problems, ("WARNING, " if problems else "") + subject, body
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--date")
+    a = ap.parse_args()
+    today = E.to_eastern(E.utc_now()).date()
+    day = a.date or today.isoformat()
+    if not a.date and not E.trading_day(today)[0]:
+        return print(json.dumps({"ok": True, "send": False, "subject": "", "html": ""}))   # the morning email said so
+    running = is_running(os.path.join(HERE, ".trade.lock"))
+    ok, subject, body = build(os.path.join(HERE, "runs", "trade-" + day), day, running, os.path.exists(os.path.join(HERE, "STOP")))
+    print(json.dumps({"ok": ok, "send": True, "subject": subject, "html": body}))
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except Exception as e:      # the email must say so, whatever went wrong
+        print(json.dumps({"ok": False, "send": True, "subject": "Trading bot: the report FAILED", "html": "<p>%s</p>" % html.escape(repr(e))}))
+        sys.exit(0)
