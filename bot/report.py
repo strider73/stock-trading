@@ -5,6 +5,7 @@ report.py            today (New York)
 report.py --date D   another day
 """
 import argparse
+import datetime
 import fcntl
 import html
 import json
@@ -22,6 +23,24 @@ def read(path, default):
         return default
     with open(path) as f:
         return f.read()
+
+
+def after_news(run):
+    """What the price did after each news decision: first price of the day to the last. To improve the rules later."""
+    news = json.loads(read(os.path.join(run, "news.json"), "null"))
+    if not news:
+        return ""
+    rows = ""
+    for s, d in news["stocks"].items():
+        try:
+            bars = E.get_chart(s, "5m", day=datetime.date.fromisoformat(news["date"]))["bars"]
+            move = "%+.1f%%" % (100 * (bars[-1]["c"] / bars[0]["o"] - 1))
+        except Exception:
+            move = "no price"
+        rows += "<tr><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>" % (html.escape(s), d["verdict"], move, html.escape(d["reason"]))
+        with open(os.path.join(HERE, "news-results.jsonl"), "a") as f:
+            f.write(json.dumps({"date": news["date"], "symbol": s, "verdict": d["verdict"], "rule": d["rule"], "move": move}) + "\n")
+    return "<p>News check, and what the price did from open to close:</p>" + T % ("<tr><th>Stock</th><th>News</th><th>Price</th><th>Reason</th></tr>" + rows)
 
 
 def is_running(path):
@@ -76,6 +95,7 @@ def main():
         return print(json.dumps({"ok": True, "send": False, "subject": "", "html": ""}))   # the morning email said so
     running = is_running(os.path.join(HERE, ".trade.lock"))
     ok, subject, body = build(os.path.join(HERE, "runs", "trade-" + day), day, running, os.path.exists(os.path.join(HERE, "STOP")))
+    body += after_news(os.path.join(HERE, "runs", "trade-" + day))
     print(json.dumps({"ok": ok, "send": True, "subject": subject, "html": body}))
 
 

@@ -68,6 +68,12 @@ def write(path, doc):
     os.replace(path + ".new", path)
 
 
+def not_ok(news, today, symbols):
+    """The stocks without a clear OK in today's news check. No file or an old file: all of them."""
+    stocks = news["stocks"] if news and news.get("date") == today else {}
+    return {s for s in symbols if (stocks.get(s) or {}).get("verdict") != "OK"}
+
+
 def closing_reason(pos, bars, price, now_ts):
     """Has the open trade reached its stop or target? Returns (reason, price) or None.
     A bar that touched both counts as the stop. The bar in which we bought is judged by the live price only."""
@@ -228,6 +234,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Dry run: places no orders")
     ap.add_argument("short_list")
     ap.add_argument("--skip", default="", help="stocks to leave out because of news, e.g. CRWV,AVGO")
+    ap.add_argument("--news", help="the file from news_check.py: only stocks with OK are watched")
     ap.add_argument("--until", help="end at this New York time, HH:MM (an open trade is closed)")
     a = ap.parse_args(argv)
     lock = open(os.path.join(HERE, ".trade.lock"), "w")
@@ -246,8 +253,12 @@ def main(argv=None):
     if not doc or doc.get("date") != today.isoformat():
         sys.exit("The short list is not from today")
     skip = {s.strip().upper() for s in a.skip.split(",") if s.strip()}
+    if a.news:
+        skip |= not_ok(read(a.news), today.isoformat(), [h["symbol"] for h in doc["hits"]])
     run = os.path.join(HERE, "runs", "trade-%s" % today.isoformat())
     os.makedirs(run, exist_ok=True)
+    if a.news and os.path.exists(a.news):
+        shutil.copy(a.news, os.path.join(run, "news.json"))      # for the report
     config = os.path.join(run, "config.json")
     if not os.path.exists(config):
         shutil.copy(os.path.join(HERE, "config.json"), config)

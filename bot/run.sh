@@ -1,6 +1,6 @@
 #!/bin/bash
-# Trading bot: daily scan, short list, then start the trading program (DRY RUN). Started by n8n over SSH, or by hand.
-# No orders, no keys, no AI. The result of the day comes from report.py.
+# Trading bot: daily scan, short list, news check, then start the trading program (DRY RUN). Started by n8n over SSH, or by hand.
+# No orders, no keys. The only AI is the news check. The result of the day comes from report.py.
 # Runs on the Pi in ~/trading-bot, next to copies of scan.py (trader-scanner) and alerts.py (trader-alerts).
 # Last stdout line = one JSON line for n8n: {"ok":..,"subject":"..","html":".."}
 
@@ -31,13 +31,16 @@ timeout 15m python3 "$DIR/scan.py" daily --universe "$DIR/universe.txt" --out "$
 # 4. Short list and the email text
 python3 "$DIR/short_list.py" "$WATCH" "$RUN/clock.json" "$RUN/short_list.json" > "$RUN/email.json" 2> "$RUN/short_list.err" || fail "The short list failed"
 
-# 5. Start the trading program. It keeps running after this script ends, and allows only one copy of itself
+# 5. News check by one disposable Claude. If it fails, every stock is skipped
+[ "$(grep -c '"ok": true' "$RUN/email.json")" = 1 ] && timeout 9m python3 "$DIR/news_check.py" "$RUN/short_list.json" "$RUN/news.json" > "$RUN/news.log" 2>&1
+
+# 6. Start the trading program. It keeps running after this script ends, and allows only one copy of itself
 if grep -q '"ok": true' "$RUN/email.json"; then
-  setsid nohup python3 "$DIR/trade.py" "$RUN/short_list.json" > "$RUN/trade.out" 2>&1 < /dev/null 9>&- &
+  setsid nohup python3 "$DIR/trade.py" "$RUN/short_list.json" --news "$RUN/news.json" > "$RUN/trade.out" 2>&1 < /dev/null 9>&- &
   PID=$!; sleep 5
   if kill -0 $PID 2> /dev/null; then NOTE="The practice run has started. It places no orders. The result comes after the market closes."
   else NOTE="The practice run did NOT start: $(tail -1 "$RUN/trade.out")"; fi
-  python3 "$DIR/short_list.py" --add "$RUN/email.json" "$NOTE"
+  python3 "$DIR/short_list.py" --add "$RUN/email.json" "$NOTE" "$RUN/news.json"
 else
   cat "$RUN/email.json"
 fi

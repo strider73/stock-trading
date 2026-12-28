@@ -17,7 +17,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader-bot-sequence.excalidraw` | Bot plan: what happens next. Red border = not built yet |
 | `trader-bot-interaction.bpmn` | Bot plan: who does what (Camunda). Red = not built yet |
-| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
+| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
@@ -39,6 +39,8 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - [x] `bot/trade.py` dry run built, 14 tests pass, first live start on Pi 1 on 2026-12-28 09:46 New York. Rules confirmed by the user: target 2R, average replay result above 0, 1 open trade at a time, 3 a day. Not started by n8n yet. Log on the Pi: `~/trading-bot/runs/trade-DATE/log.txt`. Emergency stop: create `~/trading-bot/STOP`
 - [x] n8n workflow `PQrXcUZuzoQ1wAfV` extended, **timer on** since 2026-12-29: 9:00 New York scan, then `run.sh` starts `trade.py` (dry run); 16:05 result email. No news check yet
 - [x] Yahoo price age on Pi 1, full test 2026-12-28 09:49 to 09:56 New York (AAPL META AMZN PLTR TSLA, 210 reads, no errors): median 2 to 3 s, at most 17 s. Closed 5-minute bars were final within about 11 s. 10 closes differ from Alpaca (IEX) by $0.09 at most
+- [x] News check tested on 2026-12-28: 9 of 9 made-up headlines right, twice (one with a hidden order to the AI). Real list: CRWV, AVGO and WMT skipped
+- [x] First real signals in the dry run, 2026-12-28 10:00 New York: META and PLTR broke out, both refused because of the odds (-0.12R, -0.07R)
 - [ ] Skills validated on live market data: none completely yet
 
 ## The stop loss fix
@@ -53,7 +55,7 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 ## Next steps: missing for autonomous paper trading, one by one
 
 1. [x] n8n starts the trading program and emails the result
-2. [ ] Claude news check. The user decides first which news means SKIP
+2. [x] Claude news check, part of `run.sh`. No clear OK = SKIP. The user approves every new line in `bot/news/rules.md` (section "Learned"). Decisions: `news-log.jsonl`, price afterwards: `news-results.jsonl`, both on the Pi
 3. [ ] Alpaca paper keys on Pi 1. Needs the user's yes
 4. [ ] Order code: send the bracket order, at 15:55 cancel stop and target, then sell
 5. [ ] Test on the paper account that the stop really sells. Needs the user's yes

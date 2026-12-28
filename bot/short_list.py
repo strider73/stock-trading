@@ -4,7 +4,7 @@
 short_list.py WATCHLIST CLOCK OUT   keep stocks with a strength pattern, take the most traded
 short_list.py --closed CLOCK        the market is closed today
 short_list.py --fail "REASON"       something went wrong
-short_list.py --add EMAIL "TEXT"      put a line on top of an email made before
+short_list.py --add EMAIL "TEXT" NEWS  add a line and the news check to an email made before
 """
 import html
 import json
@@ -24,6 +24,21 @@ def load(path):
         return json.load(f)
 
 
+def news_table(path):
+    """The news check as a table. Also says so when it did not work."""
+    try:
+        n = load(path)
+    except (OSError, ValueError):
+        return "<p><b>WARNING: the news check gave no result, so no stock is watched today.</b></p>"
+    esc = html.escape
+    rows = "".join("<tr><td>%s</td><td><b>%s</b></td><td>%s%s</td></tr>" % (
+        esc(s), d["verdict"], esc(d["reason"]),
+        "<br><a href=\"%s\">%s</a>" % (esc(d["link"], True), esc(d["headline"])) if str(d.get("link", "")).startswith("https://") else "")
+        for s, d in n["stocks"].items())
+    warn = "<p><b>WARNING: the news check failed (%s), so no stock is watched today.</b></p>" % esc(n["problem"]) if n.get("problem") else ""
+    return warn + "<p>News check by Claude. SKIP = not watched today:</p><table border=1 cellpadding=6 style='border-collapse:collapse'>%s</table>" % rows
+
+
 def pick(hits, size=SIZE):
     """Hits with at least one strength pattern, by price x volume, biggest first."""
     strong = [h for h in hits if set(h["setups"]) & set(STRENGTH)]
@@ -36,7 +51,7 @@ def main(a):
     if a[:1] == ["--add"]:
         e = load(a[1])
         e["html"] = "<p><b>%s</b></p>" % html.escape(a[2]) + e["html"]
-        return print(json.dumps(e))
+        return print(json.dumps(dict(e, html=e["html"] + news_table(a[3]))))
     if a[:1] == ["--closed"]:
         c = load(a[1])
         return say(True, "market closed today", "<p>No scan. New York %s: %s. Next open: %s.</p>" % (
