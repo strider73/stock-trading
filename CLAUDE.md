@@ -15,8 +15,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 |---|---|
 | `trading-skills-study.md` | The 9 cases studied so far, with claims, prompts and what was checked |
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
-| `trader-bot-sequence.excalidraw` | Bot proposal: what happens next |
-| `trader-bot-interaction.bpmn` | Bot proposal: who does what (Camunda) |
+| `trader-bot-sequence.excalidraw` | Bot plan: what happens next. Red border = not built yet |
+| `trader-bot-interaction.bpmn` | Bot plan: who does what (Camunda). Red = not built yet |
 | `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `test_trade.py` = its tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
