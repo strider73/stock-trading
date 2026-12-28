@@ -6,4 +6,5 @@ __pycache__/
 # secrets and personal trading data
 .env
 .env.*
+*.env
 trader/

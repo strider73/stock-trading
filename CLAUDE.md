@@ -56,7 +56,7 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 
 1. [x] n8n starts the trading program and emails the result
 2. [x] Claude news check, part of `run.sh`. No clear OK = SKIP. The user approves every new line in `bot/news/rules.md` (section "Learned"). Decisions: `news-log.jsonl`, price afterwards: `news-results.jsonl`, both on the Pi
-3. [ ] Alpaca paper keys on Pi 1. Needs the user's yes
+3. [x] Alpaca paper keys on Pi 1: `~/trading-bot/alpaca.env`, readable only by its owner. Account read works, the live account refuses the key. Never copy the whole `~/trading-bot` folder: it holds the keys
 4. [ ] Order code: send the bracket order, at 15:55 cancel stop and target, then sell
 5. [ ] Test on the paper account that the stop really sells. Needs the user's yes
 6. [ ] Timer 2: separate check that everything is sold
