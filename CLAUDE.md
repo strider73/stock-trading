@@ -38,8 +38,8 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - [x] Bot version 1 on Pi 1, run once by hand over SSH: works. n8n workflow `PQrXcUZuzoQ1wAfV` "Trading bot: daily scan - Mon-Fri 9am New York" created, **timer off**, not run in n8n yet. No orders, no keys, no AI in it
 - [x] `bot/trade.py` dry run built, 14 tests pass, first live start on Pi 1 on 2026-12-28 09:46 New York. Rules confirmed by the user: target 2R, average replay result above 0, 1 open trade at a time, 3 a day. Not started by n8n yet. Log on the Pi: `~/trading-bot/runs/trade-DATE/log.txt`. Emergency stop: create `~/trading-bot/STOP`
 - [x] n8n workflow `PQrXcUZuzoQ1wAfV` extended, **timer on** since 2026-12-29: 9:00 New York scan, then `run.sh` starts `trade.py` (dry run); 16:05 result email. No news check yet
-- [x] Yahoo price age, first 2.5 minutes on 2026-12-28: median 2.4 s, at most 12.5 s, no errors; a closed 5-minute bar is visible after 1 to 11 s; closes within 0.03% of Alpaca
-- [ ] Skills validated on live market data: none yet. For the scanner, the age of its live prices is still open
+- [x] Yahoo price age on Pi 1, full test 2026-12-28 09:49 to 09:56 New York (AAPL META AMZN PLTR TSLA, 210 reads, no errors): median 2 to 3 s, at most 17 s. Closed 5-minute bars were final within about 11 s. 10 closes differ from Alpaca (IEX) by $0.09 at most
+- [ ] Skills validated on live market data: none completely yet
 
 ## The stop loss fix
 
