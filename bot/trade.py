@@ -362,12 +362,18 @@ def main(argv=None):
     bot.say(("PAPER ORDERS ON." if sending else "DRY RUN, no orders.") + " Watching %s. Skipped because of news: %s" % (
         ", ".join(symbols), ", ".join(sorted(skip)) or "none"))
     halt = os.path.join(HERE, "STOP")
+    argv = list(sys.argv[1:] if argv is None else argv)
+    write(os.path.join(run, "start.json"), {"pid": os.getpid(), "cwd": os.getcwd(), "args": argv})   # guard.py restarts with this
+    alive = os.path.join(run, "alive")
+    open(alive, "w").close()
     if bot.ny().strftime("%H:%M") < START:
         bot.say("Waiting until %s, when the range of the first 15 minutes is ready" % START)
     while bot.ny().strftime("%H:%M") < START and not os.path.exists(halt):
         time.sleep(5)
+        os.utime(alive)
     while True:
         t0 = time.time()
+        os.utime(alive)
         stop_now = os.path.exists(halt) or bool(a.until and bot.ny().strftime("%H:%M") >= a.until)
         if bot.ny().strftime("%H:%M") >= "16:00":
             bot.say("The market is closed. Still open: %s" % (bot.pos["symbol"] if bot.pos else "nothing"))

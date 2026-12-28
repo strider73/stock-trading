@@ -82,5 +82,60 @@ class Timer2(unittest.TestCase):
         self.assertIn("not running", R.guard_lines(self.tmp.name, "2026-10-20", t + 600)[0])
 
 
+class Restart(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.run_dir = os.path.join(self.tmp.name, "runs", "trade-" + DAY)
+        os.makedirs(self.run_dir)
+        self.write("log.txt", "09:45:00  DRY RUN\n")
+        self.write("start.json", '{"pid": 1, "cwd": "/", "args": ["list.json"]}')
+        self.started = []
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def write(self, name, text):
+        with open(os.path.join(self.run_dir, name), "w") as f:
+            f.write(text)
+
+    def go(self, running=False, hour=11):
+        g = G.Guard(self.tmp.name, utc(hour, 0))
+        g.running = lambda: running
+        g.start = lambda s, run: self.started.append(s["args"])
+        g.restart()
+
+    def test_starts_again_after_a_crash(self):
+        self.go()
+        self.assertEqual(self.started, [["list.json"]])
+
+    def test_leaves_it_alone_when_running_finished_or_after_the_close(self):
+        self.write("alive", "")
+        self.go(running=True)
+        self.go(hour=16)
+        self.write("log.txt", "FINISHED. 0 trade(s)\n")
+        self.go()
+        os.remove(os.path.join(self.run_dir, "start.json"))
+        self.go()
+        self.assertEqual(self.started, [])
+
+    def test_ends_a_hanging_program(self):
+        self.write("alive", "")
+        os.utime(os.path.join(self.run_dir, "alive"), (1, 1))
+        killed, real = [], G.os.kill
+        G.os.kill = lambda pid, sig: killed.append(pid)
+        try:
+            self.go(running=True)
+        finally:
+            G.os.kill = real
+        self.assertEqual((killed, len(self.started)), ([1], 1))
+
+    def test_gives_up_after_five(self):
+        for _ in range(8):
+            self.go()
+        self.assertEqual(len(self.started), 5)
+        with open(os.path.join(self.tmp.name, "guard.log")) as f:
+            self.assertEqual(f.read().count("Not restarted any more"), 1)
+
+
 if __name__ == "__main__":
     unittest.main()
