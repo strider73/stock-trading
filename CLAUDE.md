@@ -59,8 +59,8 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 3. [x] Alpaca paper keys on Pi 1: `~/trading-bot/alpaca.env`, readable only by its owner. Account read works, the live account refuses the key. Never copy the whole `~/trading-bot` folder: it holds the keys
 4. [x] Order code `bot/broker.py`, **switched off**. The switch is `send_orders` in `config.json` on the Pi: only `true` sends orders, to the paper account only (fixed address). Never set it to true without the user's permission (point 8). Tested against a made-up Alpaca only, 13 tests. Read-only look at the account: `python3 broker.py status`
 5. [ ] Test on the paper account that the stop really sells. Needs the user's yes
-6. [ ] Timer 2: separate check that everything is sold
-7. [ ] Restart after a crash or power cut
+6. [x] Timer 2 in `bot/guard.py`: cron on Pi 1 every minute, from 15:57 it sells what the bot bought and did not sell. Needs no n8n. Its lines (`guard.log`) come with the 16:05 email. Not yet tried on the real paper account
+7. [x] Restart after a crash, also in `guard.py`, at most 5 times a day. Tried on the Pi with a killed program. Not covered: the Pi stays off, or it dies between 9:00 and the start of `trade.py` (then start n8n by hand). Old crontab: `~/crontab.before-trading-guard`
 8. [ ] The user's permission that the bot orders without a yes, paper account only
 
 ## Known problems, not fixed
