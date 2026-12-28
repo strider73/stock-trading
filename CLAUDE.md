@@ -61,7 +61,7 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 5. [ ] Test on the paper account that the stop really sells. Needs the user's yes
 6. [x] Timer 2 in `bot/guard.py`: cron on Pi 1 every minute, from 15:57 it sells what the bot bought and did not sell. Needs no n8n. Its lines (`guard.log`) come with the 16:05 email. Not yet tried on the real paper account
 7. [x] Restart after a crash, also in `guard.py`, at most 5 times a day. Tried on the Pi with a killed program. Not covered: the Pi stays off, or it dies between 9:00 and the start of `trade.py` (then start n8n by hand). Old crontab: `~/crontab.before-trading-guard`
-8. [ ] The user's permission that the bot orders without a yes, paper account only
+8. [x] The user's permission that the bot orders without a yes, paper account only (2026-12-29). Turn `send_orders` on only after point 5 has passed
 
 ## Known problems, not fixed
 
@@ -78,7 +78,9 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 
 - Paper trading only. Never switch to live trading.
 - Never ask for, print or commit API keys. The user enters them outside the chat.
-- Place no order, not even a paper one, without the user's yes.
+- Place no order, not even a paper one, without the user's yes. **One exception** (user, 2026-12-29): the bot on Pi 1 may
+  buy and sell by itself, only on the paper account and only inside the limits in `config.json`. The user can take it back
+  at any time: `send_orders` to `false`, or create `~/trading-bot/STOP`.
 - Explain a change and get a yes before making it. Mark facts and guesses.
 - Explain with one example and the same numbers. Say the main point first.
 - More than one session may work here: run `git status` and `git log` before editing, and commit small changes.

@@ -1,6 +1,6 @@
 #!/bin/bash
-# Trading bot: daily scan, short list, news check, then start the trading program (DRY RUN). Started by n8n over SSH, or by hand.
-# No orders, no keys. The only AI is the news check. The result of the day comes from report.py.
+# Trading bot: daily scan, short list, news check, then start the trading program. Started by n8n over SSH, or by hand.
+# The only AI is the news check. Orders only when send_orders is true in config.json (see trade.py). The result of the day comes from report.py.
 # Runs on the Pi in ~/trading-bot, next to copies of scan.py (trader-scanner) and alerts.py (trader-alerts).
 # Last stdout line = one JSON line for n8n: {"ok":..,"subject":"..","html":".."}
 
@@ -38,8 +38,11 @@ python3 "$DIR/short_list.py" "$WATCH" "$RUN/clock.json" "$RUN/short_list.json" >
 if grep -q '"ok": true' "$RUN/email.json"; then
   setsid nohup python3 "$DIR/trade.py" "$RUN/short_list.json" --news "$RUN/news.json" > "$RUN/trade.out" 2>&1 < /dev/null 9>&- &
   PID=$!; sleep 5
-  if kill -0 $PID 2> /dev/null; then NOTE="The practice run has started. It places no orders. The result comes after the market closes."
-  else NOTE="The practice run did NOT start: $(tail -1 "$RUN/trade.out")"; fi
+  if python3 -c 'import json,sys; sys.exit(json.load(open(sys.argv[1])).get("send_orders") is not True)' "$DIR/config.json"
+  then MODE="ORDERS ARE ON: the bot buys and sells by itself on the Alpaca paper account, with virtual money."
+  else MODE="Practice run: the bot places no orders."; fi
+  if kill -0 $PID 2> /dev/null; then NOTE="The trading program has started. $MODE The result comes after the market closes."
+  else NOTE="The trading program did NOT start: $(tail -1 "$RUN/trade.out")"; fi
   python3 "$DIR/short_list.py" --add "$RUN/email.json" "$NOTE" "$RUN/news.json"
 else
   cat "$RUN/email.json"
