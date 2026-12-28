@@ -17,6 +17,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader-bot-sequence.excalidraw` | Bot proposal: what happens next |
 | `trader-bot-interaction.bpmn` | Bot proposal: who does what (Camunda) |
+| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). Copied by hand to `~/trading-bot/` on Pi 1, next to `scan.py` and `alerts.py` from the skills |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
@@ -34,6 +35,7 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - [x] `trader-scanner` rules checked on past market data (Dec 23 and 24): 12 of 12 stocks match Alpaca, daily and breakout
 - [x] `trader-scanner` daily scan run on the Raspberry Pi 5: 5,894 of 5,895 stocks, 196 matches, 3 min 9 s (one run)
 - [x] Bot proposal drawn as two charts, Notion note created. Nothing built. Open: short list rule, news rules, odds limit, where it runs
+- [x] Bot version 1 on Pi 1, run once by hand over SSH: works. n8n workflow `PQrXcUZuzoQ1wAfV` "Trading bot: daily scan - Mon-Fri 9am New York" created, **timer off**, not run in n8n yet. No orders, no keys, no AI in it
 - [ ] Skills validated on live market data: none yet. For the scanner, the age of its live prices is still open
 
 ## The stop loss fix
