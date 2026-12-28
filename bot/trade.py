@@ -1,0 +1,272 @@
+#!/usr/bin/env python3
+"""Trading bot, DRY RUN: watches the short list and writes down what it would buy and sell.
+
+It has no broker code and reads no keys, so it cannot place an order.
+
+    python3 trade.py SHORT_LIST.json --skip CRWV,AVGO
+
+The calculations are the skill's own scripts, copied next to this file:
+entry.py > exit.py > timemachine.py > alerts.py quote > size.py > check.py
+
+Rules added here (proposals of 2026-12-29): target 2R, average replay result above 0, one open trade
+at a time, one try per stock per day, a signal at most 5 minutes old, a price at most 60 seconds old.
+Emergency stop: create a file named STOP next to this file. An open trade is closed, then the bot ends.
+"""
+import argparse
+import datetime
+import fcntl
+import json
+import os
+import shutil
+import subprocess
+import sys
+import time
+
+import entry as E
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+TARGET = "2R"
+MAX_SIGNAL_MIN = 5
+MAX_PRICE_AGE = 60
+EVERY = 20           # seconds between looks
+
+
+class Failed(Exception):
+    pass
+
+
+def tool(name, args, cwd):
+    """Run one skill script. Returns (exit code, output). Raises Failed when it gives no answer in time."""
+    try:
+        r = subprocess.run([sys.executable, os.path.join(HERE, name)] + args, cwd=cwd, capture_output=True,
+                           text=True, timeout=120)
+    except subprocess.TimeoutExpired:
+        raise Failed("%s took too long" % name)
+    with open(os.path.join(cwd, "tools.log"), "a") as f:
+        f.write("$ %s %s -> %d\n%s%s\n" % (name, " ".join(args), r.returncode, r.stdout, r.stderr))
+    return r.returncode, r.stdout, (r.stderr or r.stdout).strip().splitlines()[-1:] or ["no answer"]
+
+
+def js(text, name):
+    try:
+        return json.loads(text)
+    except ValueError:
+        raise Failed("%s gave no readable answer" % name)
+
+
+def read(path, default=None):
+    if not os.path.exists(path):
+        return default
+    with open(path) as f:
+        return json.load(f)
+
+
+def write(path, doc):
+    with open(path + ".new", "w") as f:
+        json.dump(doc, f, indent=1)
+    os.replace(path + ".new", path)
+
+
+def closing_reason(pos, bars, price, now_ts):
+    """Has the open trade reached its stop or target? Returns (reason, price) or None.
+    A bar that touched both counts as the stop. The bar in which we bought is judged by the live price only."""
+    for b in bars:
+        if b["t"] < pos["opened_ts"] or b["t"] % 300:
+            continue
+        if b["l"] <= pos["stop"]:
+            return "stop", min(pos["stop"], b["o"])
+        if b["h"] >= pos["target"]:
+            return "target", pos["target"]
+    if price <= pos["stop"]:
+        return "stop", price
+    if price >= pos["target"]:
+        return "target", pos["target"]
+    return None
+
+
+class Bot:
+    def __init__(self, run, symbols, config, run_tool=tool, chart=None, clock=None):
+        self.run, self.symbols, self.config = run, symbols, config
+        self.tool = run_tool
+        self.chart = chart or (lambda s: E.get_chart(s, "5m"))
+        self.clock = clock or E.utc_now
+        self.state = os.path.join(run, "broker.json")
+        self.pos_file = os.path.join(run, "position.json")
+        self.done_file = os.path.join(run, "done.json")
+        self.done = read(self.done_file, {})          # symbol -> why it is finished for today
+        self.pos = read(self.pos_file)
+        self.last_say = {}
+
+    def ny(self):
+        return E.to_eastern(self.clock())
+
+    def say(self, text, key=None):
+        """One line in the log. With a key, only when the text changed."""
+        if key and self.last_say.get(key) == text:
+            return
+        self.last_say[key] = text
+        line = "%s  %s" % (self.ny().strftime("%H:%M:%S"), text)
+        print(line, flush=True)
+        with open(os.path.join(self.run, "log.txt"), "a") as f:
+            f.write(line + "\n")
+
+    def finish(self, sym, why):
+        self.done[sym] = why
+        write(self.done_file, self.done)
+        self.say("%s: %s" % (sym, why))
+
+    def price(self, sym):
+        """Newest price, its age in seconds, and the bars."""
+        ch = self.chart(sym)
+        if not ch["bars"] or not ch["data_time"]:
+            raise Failed("no price for %s" % sym)
+        return ch["bars"][-1]["c"], E.ts_of(self.clock()) - ch["data_time"], ch["bars"]
+
+    # ---- steps 3 to 7
+    def look(self, sym):
+        d = os.path.join(self.run, sym)
+        os.makedirs(os.path.join(d, "trader"), exist_ok=True)
+        code, out, err = self.tool("entry.py", ["check", sym, "--write", "--json", "--config", self.config], d)
+        r = js(out, "entry.py")
+        if r["status"] == "expired":
+            return self.finish(sym, "no breakout before the last entry time")
+        if r["status"] != "triggered":
+            return self.say("%s: %s" % (sym, r["reason"]), key=sym)
+        t = r["trigger"]
+        signal = "bar closed at %.2f, above the range high %.2f, at %s" % (t["price"], r["level"], t["time"])
+        if self.pos:
+            return self.finish(sym, "%s, but a trade is already open: skipped" % signal)
+        if r["minutes_since"] > MAX_SIGNAL_MIN:
+            return self.finish(sym, "%s, %d minutes ago: too old, skipped" % (signal, r["minutes_since"]))
+        self.say("%s: SIGNAL, %s" % (sym, signal), key="signal" + sym)
+        self.decide(sym, d)
+
+    def decide(self, sym, d):
+        code, out, err = self.tool("exit.py", ["plan", "--target", TARGET, "--write", "--json", "--config", self.config], d)
+        if code:
+            return self.finish(sym, "no trade, exit plan refused: %s" % err[0])
+        plan = js(out, "exit.py")
+        code, out, err = self.tool("timemachine.py", ["run", "--json", "--until", plan["flat_by"]], d)
+        if code:
+            raise Failed("no replay yet: %s" % err[0])    # late data: the signal stays valid for 5 minutes
+        mc = js(out, "timemachine.py")["mc"]
+        odds = "target first %.0f%%, stop first %.0f%%, average result %+.2fR" % (
+            100 * mc["p_target"], 100 * mc["p_stop"], mc["avg_R"])
+        if mc["avg_R"] <= 0:
+            return self.finish(sym, "no trade, odds not good enough (%s)" % odds)
+        self.say("%s: odds OK (%s)" % (sym, odds))
+        price, age, _ = self.price(sym)
+        if age > MAX_PRICE_AGE:
+            return self.finish(sym, "no trade, the price is %d seconds old" % age)
+        code, out, err = self.tool("alerts.py", ["quote", sym, "--write", "--json"], d)
+        if code:
+            return self.finish(sym, "no trade, no fresh price: %s" % err[0])
+        code, out, err = self.tool("size.py", ["--write", "--json", "--config", self.config], d)
+        if code or not js(out, "size.py").get("orders"):
+            return self.finish(sym, "no trade, budget refused: %s" % err[0])
+        code, out, err = self.tool("check.py", ["--json", "--config", self.config, "--state", self.state], d)
+        res = js(out, "check.py").get("results") or []
+        if code or len(res) != 1 or res[0]["verdict"] != "PASS":
+            return self.finish(sym, "no trade, risk BLOCK: %s" % ("; ".join(res[0]["reasons"]) if res else err[0]))
+        order = read(os.path.join(d, "trader", "orders.json"))["orders"][0]
+        self.open(sym, order, res[0], plan, price)
+
+    # ---- step 8, on paper in the literal sense
+    def open(self, sym, order, risk, plan, price):
+        now = self.clock()
+        ts = E.ts_of(now)
+        self.pos = {"symbol": sym, "qty": int(order["qty"]), "entry": price, "stop": plan["stop"],
+                    "target": plan["target"], "flat_by": plan["flat_by"], "opened_ts": ts, "max_loss": risk["max_loss"]}
+        write(self.pos_file, self.pos)
+        st = read(self.state, {"orders": []})
+        st["orders"].append({"at": self.ny().isoformat(), "date": self.ny().date().isoformat(), "symbol": sym,
+                             "side": "buy", "kind": "entry", "qty": order["qty"], "max_loss": risk["max_loss"],
+                             "fingerprint": risk["fingerprint"], "status": "placed", "note": "DRY RUN, nothing was sent"})
+        write(self.state, st)
+        self.finish(sym, "WOULD BUY %s at %.2f, stop %.2f, target %.2f, max loss $%.2f" % (
+            order["qty"], price, plan["stop"], plan["target"], risk["max_loss"]))
+
+    # ---- step 9
+    def watch(self, stop_now=False):
+        p = self.pos
+        price, age, bars = self.price(p["symbol"])
+        hit = closing_reason(p, bars, price, E.ts_of(self.clock()))
+        if not hit and stop_now:
+            hit = "emergency stop", price
+        if not hit and self.ny().strftime("%H:%M") >= p["flat_by"]:
+            hit = "end of day", price
+        if not hit:
+            return self.say("%s: open, price %.2f, now %+.2f$" % (p["symbol"], price, (price - p["entry"]) * p["qty"]), key="pos")
+        why, at = hit
+        result = round((at - p["entry"]) * p["qty"], 2)
+        with open(os.path.join(self.run, "trades.jsonl"), "a") as f:
+            f.write(json.dumps(dict(p, exit=at, why=why, result=result, closed=self.ny().isoformat(), dry_run=True)) + "\n")
+        self.pos = None
+        os.remove(self.pos_file)
+        self.say("%s: WOULD SELL %d at %.2f (%s), result %+.2f$" % (p["symbol"], p["qty"], at, why, result))
+
+    def step(self, stop_now=False):
+        """One look at everything. Returns False when the day is finished."""
+        if self.pos:
+            self.safe(self.pos["symbol"], lambda: self.watch(stop_now))
+        if stop_now:
+            return bool(self.pos)
+        for s in self.symbols:
+            if s not in self.done:
+                self.safe(s, lambda: self.look(s))
+        return bool(self.pos) or any(s not in self.done for s in self.symbols)
+
+    def safe(self, sym, work):
+        try:
+            work()
+        except (Failed, E.EntryError, OSError, KeyError, ValueError) as e:
+            self.say("%s: problem, trying again: %s" % (sym, e), key="err" + sym)
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="Dry run: places no orders")
+    ap.add_argument("short_list")
+    ap.add_argument("--skip", default="", help="stocks to leave out because of news, e.g. CRWV,AVGO")
+    ap.add_argument("--until", help="end at this New York time, HH:MM (an open trade is closed)")
+    a = ap.parse_args(argv)
+    lock = open(os.path.join(HERE, ".trade.lock"), "w")
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+    except OSError:
+        sys.exit("The trading program is already running")
+    now = E.to_eastern(E.utc_now())
+    today = now.date()
+    ok, why = E.trading_day(today)
+    if not ok:
+        sys.exit("The market is closed today: %s" % why)
+    if today.isoformat() in E.NYSE_EARLY_CLOSE:
+        sys.exit("Early close today. The skill has known time errors on these days, so the bot does not trade")
+    doc = read(a.short_list)
+    if not doc or doc.get("date") != today.isoformat():
+        sys.exit("The short list is not from today")
+    skip = {s.strip().upper() for s in a.skip.split(",") if s.strip()}
+    run = os.path.join(HERE, "runs", "trade-%s" % today.isoformat())
+    os.makedirs(run, exist_ok=True)
+    config = os.path.join(run, "config.json")
+    if not os.path.exists(config):
+        shutil.copy(os.path.join(HERE, "config.json"), config)
+    symbols = [h["symbol"] for h in doc["hits"] if h["symbol"] not in skip]
+    bot = Bot(run, symbols, config)
+    bot.say("DRY RUN, no orders. Watching %s. Skipped because of news: %s" % (
+        ", ".join(symbols), ", ".join(sorted(skip)) or "none"))
+    halt = os.path.join(HERE, "STOP")
+    while True:
+        t0 = time.time()
+        stop_now = os.path.exists(halt) or bool(a.until and bot.ny().strftime("%H:%M") >= a.until)
+        if bot.ny().strftime("%H:%M") >= "16:00":
+            bot.say("The market is closed. Still open in the dry run: %s" % (bot.pos["symbol"] if bot.pos else "nothing"))
+            break
+        if not bot.step(stop_now):
+            break
+        time.sleep(max(1, EVERY - (time.time() - t0)))
+    trades = [json.loads(x) for x in open(os.path.join(run, "trades.jsonl"))] if os.path.exists(os.path.join(run, "trades.jsonl")) else []
+    bot.say("FINISHED. %d trade(s), result %+.2f$ (dry run)" % (len(trades), sum(t["result"] for t in trades)))
+
+
+if __name__ == "__main__":
+    main()
