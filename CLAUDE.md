@@ -82,3 +82,6 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 - Explain a change and get a yes before making it. Mark facts and guesses.
 - Explain with one example and the same numbers. Say the main point first.
 - More than one session may work here: run `git status` and `git log` before editing, and commit small changes.
+- **Commit every code change at once** (user, 2026-12-29). Never end a step with uncommitted code. Run the tests first.
+  The commit message says what changed and why, in plain words: "Skip a signal older than 5 minutes, because the
+  price has moved on", not "update trade.py". One topic per commit. Push only when the user says so.
