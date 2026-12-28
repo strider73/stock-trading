@@ -17,7 +17,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader-bot-sequence.excalidraw` | Bot plan: what happens next. Red border = not built yet |
 | `trader-bot-interaction.bpmn` | Bot plan: who does what (Camunda). Red = not built yet |
-| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run only** (no broker code, no keys), `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
+| `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run** while `send_orders` is off, `broker.py` = order code for the Alpaca paper account, `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
@@ -57,7 +57,7 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 1. [x] n8n starts the trading program and emails the result
 2. [x] Claude news check, part of `run.sh`. No clear OK = SKIP. The user approves every new line in `bot/news/rules.md` (section "Learned"). Decisions: `news-log.jsonl`, price afterwards: `news-results.jsonl`, both on the Pi
 3. [x] Alpaca paper keys on Pi 1: `~/trading-bot/alpaca.env`, readable only by its owner. Account read works, the live account refuses the key. Never copy the whole `~/trading-bot` folder: it holds the keys
-4. [ ] Order code: send the bracket order, at 15:55 cancel stop and target, then sell
+4. [x] Order code `bot/broker.py`, **switched off**. The switch is `send_orders` in `config.json` on the Pi: only `true` sends orders, to the paper account only (fixed address). Never set it to true without the user's permission (point 8). Tested against a made-up Alpaca only, 13 tests. Read-only look at the account: `python3 broker.py status`
 5. [ ] Test on the paper account that the stop really sells. Needs the user's yes
 6. [ ] Timer 2: separate check that everything is sold
 7. [ ] Restart after a crash or power cut

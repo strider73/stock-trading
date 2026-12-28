@@ -68,12 +68,14 @@ def build(run, day, running, halted):
     elif "FINISHED" not in log[-1]:
         problems.append("The trading program is still running." if running else "The trading program stopped too early. Last line: " + log[-1])
     if left:
-        problems.append("%s is still open in the practice run." % left["symbol"])
+        problems.append("%s is still open %s." % (left["symbol"], "at ALPACA: look at it now" if left.get("paper") else "in the practice run"))
     if halted:
         problems.append("The STOP file is there: the bot does nothing until you remove it.")
+    paper = any("PAPER ORDERS ON" in x for x in log) or any(not t.get("dry_run", True) for t in trades)
     total = sum(t["result"] for t in trades)
     body = "".join("<p><b>WARNING: %s</b></p>" % esc(p) for p in problems)
-    body += "<p>Practice run, no orders were placed. %d trade(s), result <b>%+.2f$</b>.</p>" % (len(trades), total)
+    body += "<p>%s %d trade(s), result <b>%+.2f$</b>.</p>" % (
+        "Orders on the Alpaca paper account, virtual money." if paper else "Practice run, no orders were placed.", len(trades), total)
     if trades:
         body += T % ("<tr><th>Stock</th><th>Shares</th><th>Buy</th><th>Sell</th><th>Why</th><th>Result</th></tr>" + "".join(
             "<tr><td>%s</td><td>%d</td><td>%.2f</td><td>%.2f</td><td>%s</td><td>%+.2f$</td></tr>" % (
@@ -81,7 +83,7 @@ def build(run, day, running, halted):
     if done:
         body += "<p>What happened to each stock:</p>" + T % "".join(
             "<tr><td>%s</td><td>%s</td></tr>" % (esc(s), esc(w)) for s, w in done.items())
-    subject = "Trading bot: %s, %d practice trade(s), %+.2f$" % (day, len(trades), total)
+    subject = "Trading bot: %s, %d %s trade(s), %+.2f$" % (day, len(trades), "paper" if paper else "practice", total)
     return not problems, ("WARNING, " if problems else "") + subject, body
 
 
