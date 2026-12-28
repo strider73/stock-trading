@@ -81,6 +81,17 @@ class Broker:
         o = self.call("GET", "/v2/orders:by_client_order_id?" + urllib.parse.urlencode({"client_order_id": client_id}), missing=True)
         return self.call("GET", "/v2/orders/%s?nested=true" % o["id"]) if o else None
 
+    def bot_positions(self):
+        """[(symbol, shares, day)] that the bot itself bought, asked from Alpaca and not from our own files.
+        A stock whose last buy was not made by the bot is left alone."""
+        out = []
+        for p in self.call("GET", "/v2/positions"):
+            q = urllib.parse.urlencode({"status": "closed", "symbols": p["symbol"], "side": "buy", "direction": "desc", "limit": 100})
+            buys = [o for o in self.call("GET", "/v2/orders?" + q) if o["side"] == "buy" and float(o.get("filled_qty") or 0) > 0]
+            if buys and buys[0]["client_order_id"].startswith("bot-"):
+                out.append((p["symbol"], int(float(p["qty"])), buys[0]["client_order_id"][4:14]))
+        return out
+
     # ---- buy
     def ready(self, symbol):
         """Raises Refused unless this is the paper account, free to trade, and holds nothing of this stock."""

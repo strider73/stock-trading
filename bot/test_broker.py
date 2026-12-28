@@ -55,6 +55,8 @@ class Alpaca:
         q = dict(urllib.parse.parse_qsl(url.query))
         if url.path == "/v2/account":
             return 200, self.account
+        if url.path == "/v2/positions":
+            return 200, [{"symbol": "TSLA", "qty": str(self.held)}] if self.held else []
         if url.path.startswith("/v2/positions/"):
             return (200, {"qty": str(self.held)}) if self.held else (404, None)
         if method == "DELETE":
@@ -89,7 +91,7 @@ class Alpaca:
             o = next((o for o in self.orders if o["client_order_id"] == q["client_order_id"]), None)
             return (200, o) if o else (404, None)
         if url.path == "/v2/orders":
-            return 200, [o for o in self.orders if self.is_open(o)]
+            return 200, [o for o in reversed(self.orders) if self.is_open(o) == (q["status"] == "open")]
         o = next(o for o in self.orders if o["id"] == url.path.split("/")[-1])
         return 200, dict(o, legs=[x for x in self.orders if x["parent"] == o["id"]] or None)
 

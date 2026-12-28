@@ -11,6 +11,7 @@ import html
 import json
 import os
 import sys
+import time
 
 import entry as E
 
@@ -43,6 +44,15 @@ def after_news(run):
     return "<p>News check, and what the price did from open to close:</p>" + T % ("<tr><th>Stock</th><th>News</th><th>Price</th><th>Reason</th></tr>" + rows)
 
 
+def guard_lines(folder, day, now):
+    """What guard.py had to do today, and whether it runs at all."""
+    lines = [x for x in read(os.path.join(folder, "guard.log"), "").splitlines() if x.startswith(day)]
+    alive = os.path.join(folder, "guard.alive")
+    if not os.path.exists(alive) or now - os.path.getmtime(alive) > 180:
+        lines.append("it is not running, so nobody checks that everything is sold")
+    return lines
+
+
 def is_running(path):
     """trade.py holds this lock as long as it lives."""
     if not os.path.exists(path):
@@ -55,7 +65,7 @@ def is_running(path):
             return True
 
 
-def build(run, day, running, halted):
+def build(run, day, running, halted, guard=()):
     """(ok, subject, html) from the files of one day."""
     esc = html.escape
     log = read(os.path.join(run, "log.txt"), "").strip().splitlines()
@@ -72,6 +82,7 @@ def build(run, day, running, halted):
     if halted:
         problems.append("The STOP file is there: the bot does nothing until you remove it.")
     paper = any("PAPER ORDERS ON" in x for x in log) or any(not t.get("dry_run", True) for t in trades)
+    problems += ["Guard: " + x for x in guard]
     total = sum(t["result"] for t in trades)
     body = "".join("<p><b>WARNING: %s</b></p>" % esc(p) for p in problems)
     body += "<p>%s %d trade(s), result <b>%+.2f$</b>.</p>" % (
@@ -96,7 +107,7 @@ def main():
     if not a.date and not E.trading_day(today)[0]:
         return print(json.dumps({"ok": True, "send": False, "subject": "", "html": ""}))   # the morning email said so
     running = is_running(os.path.join(HERE, ".trade.lock"))
-    ok, subject, body = build(os.path.join(HERE, "runs", "trade-" + day), day, running, os.path.exists(os.path.join(HERE, "STOP")))
+    ok, subject, body = build(os.path.join(HERE, "runs", "trade-" + day), day, running, os.path.exists(os.path.join(HERE, "STOP")), guard_lines(HERE, day, time.time()))
     body += after_news(os.path.join(HERE, "runs", "trade-" + day))
     print(json.dumps({"ok": ok, "send": True, "subject": subject, "html": body}))
 
