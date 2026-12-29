@@ -49,7 +49,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 
 **Then: the intro video** (short, for people who know nothing about the project)
 
-- [ ] Decide the tool, **needs a yes**. Claude Motion needs a Team or Enterprise plan. Suggestion: program the animation here and export an MP4
+- [x] Tool decided on 30 December: Remotion, in its own folder `trading-bot-video` next to this one. A 10-second test of scenes 5 and 6 is made, the user has not judged the style yet
 - [ ] Go through the words of the 13 scenes line by line. They are a draft by Claude, not approved. Saved in Claude's memory for this project: `intro-video-plan.md`
 - [ ] One or two still pictures for the style, then the animation. 16:9, about 85 seconds
 - [ ] It must show: n8n starts, Python scans, Claude says OK or SKIP, the 10,000 replays, and all three endings: target, stop, end of day
