@@ -45,6 +45,8 @@ Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2
 - [x] News check tested on 2026-12-28: 9 of 9 made-up headlines right, twice (one with a hidden order to the AI). Real list: CRWV, AVGO and WMT skipped
 - [x] First real signals in the dry run, 2026-12-28 10:00 New York: META and PLTR broke out, both refused because of the odds (-0.12R, -0.07R)
 - [ ] Skills validated on live market data: none completely yet
+- [x] Decision check since 2026-12-30: `bot/decisions.py`, called by `report.py`, compares every signal with the real price and adds the part "Were the decisions right?" to the 16:05 email. History on the Pi, one line per day: `~/trading-bot/history.csv` (overview) and `decisions.jsonl` (source). Show it: `python3 decisions.py`. First day 2026-12-28: 5 signals, 0 bought, 2 right, 3 wrong, saved $54.44 (calculated, no costs)
+- [ ] Next for the decision check: compare with random buying and with just holding (idea from https://www.youtube.com/watch?v=FtKRBpHFbhY)
 
 ## The stop loss fix
 

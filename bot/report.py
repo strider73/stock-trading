@@ -109,6 +109,11 @@ def main():
     running = is_running(os.path.join(HERE, ".trade.lock"))
     ok, subject, body = build(os.path.join(HERE, "runs", "trade-" + day), day, running, os.path.exists(os.path.join(HERE, "STOP")), guard_lines(HERE, day, time.time()))
     body += after_news(os.path.join(HERE, "runs", "trade-" + day))
+    try:
+        import decisions
+        body += decisions.section(os.path.join(HERE, "runs", "trade-" + day), day)
+    except Exception as e:          # the rest of the email must always arrive
+        body += "<p>Decisions not checked: %s</p>" % html.escape(repr(e))
     print(json.dumps({"ok": ok, "send": True, "subject": subject, "html": body}))
 
 
