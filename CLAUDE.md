@@ -28,8 +28,8 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 
 - [x] 9 cases studied
 - [x] Day Trader Skill installed in this project only
-- [x] Local git started. No GitHub remote
-- [x] Stop loss bug fixed in `trader-risk/check.py` (commit 811a397) and tested
+- [x] Local git started. Public GitHub repository since 2026-12-29: https://github.com/strider73/stock-trading
+- [x] Stop loss bug fixed in `trader-risk/check.py` (commit 2ff613c) and tested
 - [x] Alpaca account created by the user
 - [x] Alpaca MCP 2.4.1 downloaded; it starts
 - [x] Alpaca MCP connected (local scope, paper): status Connected, $100,000 virtual cash read, no orders placed
