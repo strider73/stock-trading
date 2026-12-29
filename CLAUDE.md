@@ -83,6 +83,9 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
   at any time: `send_orders` to `false`, or create `~/trading-bot/STOP`.
 - Explain a change and get a yes before making it. Mark facts and guesses.
 - Explain with one example and the same numbers. Say the main point first.
+- **Translating to Korean** (user, 2026-12-29): write the sentences in Korean, but leave every trading term in English, not
+  translated: entry, target, stop, 1R, range high, 5-minute bar, close, breakout, odds, replay. The user studies them in
+  English and asks when a term is not clear. No invented names or metaphors, and the same word every time.
 - More than one session may work here: run `git status` and `git log` before editing, and commit small changes.
 - **Commit every code change at once** (user, 2026-12-29). Never end a step with uncommitted code. Run the tests first.
   The commit message says what changed and why, in plain words: "Skip a signal older than 5 minutes, because the
