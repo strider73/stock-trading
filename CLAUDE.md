@@ -47,6 +47,7 @@ Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2
 - [ ] Skills validated on live market data: none completely yet
 - [x] Decision check since 2026-12-30: `bot/decisions.py`, called by `report.py`, compares every signal with the real price and adds the part "Were the decisions right?" to the 16:05 email. History on the Pi, one line per day: `~/trading-bot/history.csv` (overview) and `decisions.jsonl` (source). Show it: `python3 decisions.py`. First day 2026-12-28: 5 signals, 0 bought, 2 right, 3 wrong, saved $54.44 (calculated, no costs)
 - [ ] Next for the decision check: compare with random buying and with just holding (idea from https://www.youtube.com/watch?v=FtKRBpHFbhY)
+- [ ] Later, after about 4 weeks of results (idea of the user, 2026-12-30): copy the history into PostgreSQL on Pi 1, for questions across many days and charts. A separate database with its own user, so other projects are not disturbed. The bot still writes `decisions.jsonl` first and copies it afterwards, so trading and history work when the database is down. Nothing built yet
 
 ## The stop loss fix
 
