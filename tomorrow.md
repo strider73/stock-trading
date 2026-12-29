@@ -5,6 +5,18 @@ commits at once. This repository is public: no keys, addresses of the Pi, email 
 
 Mark a finished job with `[x]`. Jobs marked **needs a yes** wait for the user.
 
+## Start the three sessions again
+
+One terminal each, in this project folder:
+
+| Session | Command |
+|---|---|
+| 1 | `claude --resume 5f69902b-805b-47ce-a99e-6cc99b777c6e` |
+| 2 | `claude --resume 64a59c41-d655-4dfc-a2c2-78272438a678` |
+| 3 | `claude --resume 5ed4b45d-558f-4de0-a3b0-d5f5cb61c6a6` |
+
+Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start with your part."
+
 ## Session 1: the trading bot
 
 **First: check the first automatic night** (bot starts 1:00, result email 8:05, Melbourne time)
@@ -33,7 +45,7 @@ Mark a finished job with `[x]`. Jobs marked **needs a yes** wait for the user.
 
 **First: is a public number wrong?**
 
-- [ ] Session 1 counts **5 signals** on 28 December. The blog, the Notion note and the post for the university say **3** (META, PLTR, AMZN) and "the other 5 stocks had no breakout". Look at the log on the Pi, then correct all three places, **needs a yes**
+- [ ] Session 1 counts **5 signals** on 28 December. The blog, the Notion note and the post for the university say **3** (META, PLTR, AMZN) and "the other 5 stocks had no breakout". Session 3 says 3 signals reached the odds check, so 2 may have been dropped before it. Look at the log on the Pi, then correct all three places, **needs a yes**
 
 **Then: the intro video** (short, for people who know nothing about the project)
 
