@@ -22,7 +22,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run** while `send_orders` is off, `broker.py` = order code for the Alpaca paper account, `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
-Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skill, both charts, status)
+Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (introduction, the three charts, the skill, status)
+Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2026-12-29; later changes in Notion do not reach it by themselves)
 
 ## Progress (2026-12-29)
 
