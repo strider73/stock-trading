@@ -79,6 +79,9 @@ Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (the skil
 ## Rules
 
 - Paper trading only. Never switch to live trading.
+- **`trading-numbers.md` is the main file for every number of the bot** (user, 2026-12-29). Change it only after the user
+  confirms that exact change. The bot does not read this file: after a confirmed change of a value, change the code or
+  `config.json` too, so that both always say the same.
 - Never ask for, print or commit API keys. The user enters them outside the chat.
 - Place no order, not even a paper one, without the user's yes. **One exception** (user, 2026-12-29): the bot on Pi 1 may
   buy and sell by itself, only on the paper account and only inside the limits in `config.json`. The user can take it back
