@@ -29,9 +29,30 @@ Mark a finished job with `[x]`. Jobs marked **needs a yes** wait for the user.
 - [ ] Network cable for the Pi. On 29 December the Mac could not reach it directly, the bot was fine
 - [ ] After about 4 weeks: history into PostgreSQL
 
-## Session 2
+## Session 2: numbers, charts, blog and intro video
 
-(this session adds its open jobs here)
+**First: is a public number wrong?**
+
+- [ ] Session 1 counts **5 signals** on 28 December. The blog, the Notion note and the post for the university say **3** (META, PLTR, AMZN) and "the other 5 stocks had no breakout". Look at the log on the Pi, then correct all three places, **needs a yes**
+
+**Then: the intro video** (short, for people who know nothing about the project)
+
+- [ ] Decide the tool, **needs a yes**. Claude Motion needs a Team or Enterprise plan. Suggestion: program the animation here and export an MP4
+- [ ] Go through the words of the 13 scenes line by line. They are a draft by Claude, not approved. Saved in Claude's memory for this project: `intro-video-plan.md`
+- [ ] One or two still pictures for the style, then the animation. 16:9, about 85 seconds
+- [ ] It must show: n8n starts, Python scans, Claude says OK or SKIP, the 10,000 replays, and all three endings: target, stop, end of day
+
+**Study, step by step together**
+
+- [ ] `trading-numbers.md`: add "meaning" and "reason" for parts 2 to 8, start at part 2, News. Part 1 is done. The user confirms every change
+- [ ] Time machine: step 2 (one replay), then step 3 (10,000 replays and the odds). Step 1 is explained
+
+**Later, needs a yes**
+
+- [ ] Test other settings on past data, one at a time, on two different periods: target 1R or 1.5R, stop at the range low, 30-minute range, volume check, odds limit
+- [ ] Update the blog after the first night: https://wp.travel-tube.com/ai-trading-bot/. Changes in the Notion note do not reach it by themselves
+- [ ] Add the bot to the blog menu, under Blog, AI
+- [ ] Push the open commits to GitHub
 
 ## Session 3
 
