@@ -66,6 +66,24 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 - [ ] Add the bot to the blog menu, under Blog, AI
 - [ ] Push the open commits to GitHub
 
-## Session 3
+## Session 3: readiness of the bot, sharing on GitHub
 
-(this session adds its open jobs here)
+Done on 30 December, 0:11, before the first night: all 55 tests passed, bot files on the Pi same as git, news check and
+start of the trading program rehearsed on the Pi with orders off. Session 1 checks the night itself.
+
+**First: only if session 1 finds a problem in the night**
+
+- [ ] Find the cause together with session 1. New last night: the 9:00 New York timer starting by itself, and the whole chain with real paper orders
+
+**Then: small wrong texts, needs a yes**
+
+- [ ] The 1:00 email ends with "No order was placed", also when orders are on. One line in `bot/short_list.py`, then copy it to the Pi
+- [ ] The n8n workflow is still called "practice run", but orders are on. Only the name changes
+
+**Later, needs a yes** (from the notes in Claude's memory, not in the parts of sessions 1 and 2)
+
+- [ ] GitHub: add a README, and the MIT licence of the original skill at the top level
+- [ ] Notion note: check that readers can open the linked page "Disposable Claude Modules"
+- [ ] Post in the university forum. First correct the number of signals (session 2)
+- [ ] Save the rone video as Case 10 in `trading-skills-study.md`. Split that file first, it is too long
+- [ ] Put the n8n workflow on GitHub, without the email address
