@@ -17,6 +17,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `.claude/skills/trader-*` | Day Trader Skill, 11 skills, from github.com/Jakeschincariol/day-trader-skill at commit 3d0f4ef |
 | `trader-bot-sequence.excalidraw` | Bot plan: what happens next. Red border = not built yet |
 | `trader-bot-numbers.excalidraw` | How each number is made: number from before + setting = today's new number. Example META, 2026-12-28 |
+| `trading-numbers.md` | All numbers of the 11 skills and the bot: value, how it is made, where it is set (Korean with English trading terms) |
 | `trader-bot-interaction.bpmn` | Bot plan: who does what (Camunda). Red = not built yet |
 | `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run** while `send_orders` is off, `broker.py` = order code for the Alpaca paper account, `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
