@@ -21,10 +21,11 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 
 **First: check the first automatic night** (bot starts 1:00, result email 8:05, Melbourne time)
 
-- [ ] Did both emails arrive: the list a few minutes after 1:00, the result at 8:05?
-- [ ] Did everything run by itself: n8n, scan, news check, trading program, guard?
-- [ ] Did the bot buy? If yes: bought, sold, and nothing left open at Alpaca. Before the night: $99,999.53, nothing open
-- [ ] First "Were the decisions right?" made by the timer. Is the new day in the history? (28 December: 5 signals, saved $54.44)
+- [x] Did both emails arrive? **No, neither.** n8n made both, but could not send them: its Gmail connection must be reconnected
+- [ ] The user reconnects "Gmail account" in n8n, before the next start at 1:00. The same error came on 22 December. Then find out why it stops
+- [x] Did everything run by itself? Yes, except the emails. The guard was running and had nothing to do
+- [x] Did the bot buy? Yes: 28 CSCO at $133.99, sold at $134.79 at the end of the day, +$22.28. Now $100,021.81, nothing open
+- [x] First "Were the decisions right?" made by the timer: the new day is in the history. 5 signals, 1 bought, 3 right, 2 wrong
 - [ ] Go through the decisions together, one stock at a time
 
 **Then: study, step by step together**
