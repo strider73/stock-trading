@@ -56,7 +56,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 - Claude cannot notice it: nothing tells it that older headlines are missing. No headline means OK (`bot/news/rules.md`)
 - The news is checked once, at about 9:03. The bot buys until 15:30
 - No case found yet where the bot really missed something
-- [ ] Choose a solution together, **needs a yes**. Ideas, none tested: the SEC company filings (the plugin's `news.py` can read them, we switched them off with `--no-sec`; the SEC wants a name and an email address), an earnings calendar, or collecting the headlines several times between the close and 9:03
+- [ ] Choose a solution together, **needs a yes**. Sources tested and the steps: `news-skill-upgrade-plan.md`
 
 **Decided on 30 December: the skills Earnings (`trader-analyst`) and Congress (`trader-pelosi`) stay unused.** They are for long-term investing, the bot trades within one day. The day of an earnings report still matters and stays in the news check
 
@@ -64,11 +64,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 
 - [x] Tool decided on 30 December: Remotion, in its own folder `trading-bot-video` next to this one. First full version made: 13 scenes, 79 seconds, test voice of the Mac. Not approved yet: words, style, final voice
 - [x] Second version made by another session: 101 seconds, with subtitles, the four parts and the 11 skills
-- [ ] Changes from the user's first review. Before building: only one session edits the video folder
-  - 11 cards, each with a very short text. Earnings and Congress get an X: "For long-term investing. Not for day trading."
-  - News: show example headlines from Yahoo, and how Claude compares them with the SKIP rules. Real examples of 29 December: ORCL SKIP, STX OK
-  - New scene before the market opens: fixed settings (most to lose per trade and per day) and the numbers that are new every day (range high and low, stop, 1R, target), with breakout and stop explained
-  - Replays and odds must be connected: the 10,000 lines become the bar, and the bar decides. Real examples: META -0.12R no trade, CSCO +0.08R bought. The old "good odds" bar was made up. The limit (average above zero) is in `trade.py`, not in `config.json`
+- [ ] Changes from the user's first review: `introduction-video-update-plan.md`. Before building: only one session edits the video folder
 - [ ] More contrast and colour: chalkboard style, dark board, coloured chalk, red circles. First one clip as a test
 - [ ] The user's own voice: text in `voice.md` in the video folder. No recording yet
 

@@ -1,0 +1,108 @@
+# Introduction video: update plan
+
+Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
+**Nothing in this plan is built yet.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+
+The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
+
+## 1. Where the video is now
+
+- Folder: `trading-bot-video`, next to this project. Tool: Remotion (code becomes an MP4). The folder has no git
+- `out/intro.mp4`: second version, 101 seconds, Mac test voice, subtitles, light style. `out/intro-v1.mp4`: first version, 79 seconds
+- `voice.md`: text for the user's own voice, scenes 1 to 6. `script.md`: scenes 5 to 13, words not checked with the user yet
+- Only one session at a time edits this folder. Ask the user which one
+
+## 2. What the video must explain
+
+For people who know nothing about the project.
+
+**The main difference (DECIDED):** the original plugin is a set of 11 skills for a person working with Claude Code. We use the
+same skills as the strategy of an autonomous bot. Three things changed:
+
+| | Original plugin | Our bot |
+|---|---|---|
+| Control | Claude Code runs the skills while a person talks to it | n8n starts it, Python runs the whole process |
+| News | Claude Code writes a brief, the person makes the final call | Python collects, a disposable Claude in Docker says OK or SKIP |
+| Orders | A person approves every order | The bot orders by itself, inside fixed limits, virtual money only |
+
+## 3. Changes, scene by scene
+
+### 3.1 The 11 cards (12 to 15 seconds for the change from plugin to bot)
+
+- Each card flies in with a very short text
+- A human symbol on News and Orders. It fades away when the module becomes autonomous. No person in the picture (DECIDED)
+- Earnings and Congress get a clear X with the reason (DECIDED): "For long-term investing. Not for day trading."
+
+| Card | Short text (DRAFT) | In our bot |
+|---|---|---|
+| Scanner | Finds stocks with a strong chart | Python. Our own short list then keeps 10 |
+| Entry | Waits for the breakout | Python. It does not buy |
+| Exit | Sets stop and target | Python |
+| Time Machine | 10,000 replays: are the odds good? | Python |
+| Budget | How many shares? | Python |
+| Risk | Inside the limits? PASS or BLOCK | Python |
+| Alerts | Current price and market hours | Python |
+| News | Collects headlines | Python runs the skill's script, Claude judges |
+| Orders | Sends the order | Our own code, `bot/broker.py` |
+| Earnings | Reads company results | X, not used |
+| Congress | Trades of politicians | X, not used |
+
+### 3.2 News: show what the AI does
+
+- Show example headlines, then Claude comparing them with our 6 SKIP rules, then the reason, then the stamp OK or SKIP
+- Real examples of 29 December: ORCL "Major customer OpenAI reportedly missed targets" = SKIP. STX "Only analysis and news about peers, nothing bad" = OK
+- Correct words: Yahoo Finance is the only source today. Claude reads headlines and short summaries, not whole articles
+- **Say in the video that this part will be upgraded (DECIDED).** DRAFT for the screen: "Next upgrade: more news sources."
+  DRAFT for the voice: "Today the bot reads one news source. More sources are the next upgrade."
+- The whole Docker box with Claude is thrown away, not only the word "Claude"
+
+### 3.3 New scene before "The market opens": two kinds of numbers
+
+Without it, the rest is hard to understand.
+
+| Fixed, until the user changes them | New every day, from the first 15 minutes |
+|---|---|
+| Most to lose per trade: $50 | Range high and range low |
+| Most to lose per day: $150 | Breakout: a 5-minute bar closes above the range high |
+| At most 3 trades a day | Stop: the middle of the range |
+| Sell everything by 15:55 | 1R: from entry to stop. Target: 2R above the entry |
+
+Explain breakout, stop, 1R and target here, briefly, with one example and the same numbers as later: box 94.50 to 99.50, buy 100, stop 97, target 106.
+
+### 3.4 Replays and odds must be connected
+
+- Problem: the 10,000 replays end, and suddenly two bars appear. It looks random
+- New picture: the 10,000 lines fall down and become the bar. The bar decides: buy, or no trade
+- Use real results. The "good odds" bar in the video was made up and is too good
+
+| | Target first | Stop first | Average result | Decision |
+|---|---|---|---|---|
+| META, 28 December | 26% | 67% | -0.12R | No trade |
+| CSCO, 29 December | 29% | 57% | +0.08R | Bought at 133.99, sold at 134.79, +$22.28 virtual |
+
+- Why CSCO is a buy although the stop comes first more often: a win is 2R, a loss is 1R
+- It is 10,000 replays, not 50,000
+- The limit "average above zero" can be changed, but it is in the code (`bot/trade.py`), not in `config.json`
+
+### 3.5 Style and voice
+
+- More contrast and colour (DECIDED): like the user's screenshot. Dark chalkboard, chalk letters, coloured drawings, red circles. No hand, no logo of others. One short clip first, as a test
+- The user's own voice replaces the Mac voice (DECIDED). No recording yet
+- The user likes the 5,900 dots that become 10 cards. Keep them
+
+## 4. Update plan for the bot and the plugin
+
+What we know about the plugin: compared with the author's version (commit 3d0f4ef), only the risk check is changed (one bug fix of
+26 December). The bot runs scripts of 8 of the 11 skills.
+
+| # | Update | Status |
+|---|---|---|
+| 1 | More news sources | See `news-skill-upgrade-plan.md`. Needs a yes |
+| 2 | Move the odds limit and the target (2R) from the code to `config.json`, so that they are real settings | Idea by Claude, needs a yes |
+| 3 | Earnings and Congress | DECIDED: stay unused, they are for long-term investing. The day of an earnings report stays in the news check |
+
+## 5. Questions for the user
+
+1. Which session builds the video?
+2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
+3. Are the DRAFT words right?

@@ -19,6 +19,8 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `trader-bot-sequence.excalidraw` | **Chart 2, Sequence:** what happens next. No setting values here, they belong in chart 1 |
 | `trader-bot-interaction.bpmn` | **Chart 3, Interaction (Camunda):** who does what. Same step names as chart 2 |
 | `trading-numbers.md` | All numbers of the 11 skills and the bot: value, how it is made, where it is set (Korean with English trading terms) |
+| `introduction-video-update-plan.md` | Plan of 2026-12-30: changes to the introduction video, and updates of the bot and the plugin. Nothing built yet |
+| `news-skill-upgrade-plan.md` | Plan of 2026-12-30: more news sources, because Yahoo gives only about 20 headlines per stock. Nothing built yet |
 | `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run** while `send_orders` is off, `broker.py` = order code for the Alpaca paper account, `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
@@ -72,7 +74,7 @@ Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2
 ## Known problems, not fixed
 
 - News check: Yahoo gives only about 20 headlines per stock, and it is the only source. For a stock with much news they go
-  back only a few hours, so an earnings report of last evening can be missed. Details: `tomorrow.md`, session 2.
+  back only a few hours, so an earnings report of last evening can be missed. Plan: `news-skill-upgrade-plan.md`.
 - Early-close days: a 12:00 entry cutoff becomes 09:00 (`trader-risk`), and the "flat by close" alert rings at
   09:55 instead of 12:55 (`trader-alerts`). Next early close: 2027-11-26.
 - `trader-scanner`: a full-market `orb` scan took 19 minutes on 2026-12-26 (`SKILL.md` says about 4). Use a short list.
