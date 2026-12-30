@@ -95,7 +95,8 @@ Explain breakout, stop, 1R and target here, briefly, with one example and the sa
 - DRAFT for the voice: "After the market closes, the bot writes down the day, and checks if its decisions were right. At eight in the
   morning in Melbourne, the result arrives by email."
 - The last scene (all steps in one row) gets this step too: n8n, "emails the result"
-- Before the video is published: the email must really work. In the night of 29 December both emails failed (Gmail connection in n8n)
+- Before the video is published: the email must really work. In the night of 29 December both emails failed (Gmail connection in n8n).
+  The user reconnected it on 30 December. The trading bot's own email has not been sent since then: check it after the next night
 
 ### 3.6 Style and voice
 
@@ -114,8 +115,19 @@ What we know about the plugin: compared with the author's version (commit 3d0f4e
 | 2 | Move the odds limit and the target (2R) from the code to `config.json`, so that they are real settings | Idea by Claude, needs a yes |
 | 3 | Earnings and Congress | DECIDED: stay unused, they are for long-term investing. The day of an earnings report stays in the news check |
 
+### Next step: the chalkboard test clip (approved by the user on 30 December, not built yet)
+
+- Content: part 3.1, 12 to 15 seconds, Mac test voice. A new composition and new files in `trading-bot-video`, `out/chalk-test.mp4`.
+  Leave `out/intro.mp4` as it is
+- Voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
+  Python now runs seven. Two needed a person to decide: news and orders. Now the bot does both, alone."
+  Sound files: `public/voice/mac/chalk-0.wav` to `chalk-4.wav`
+- Look, Claude's idea: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
+  one coloured drawing and one coloured bar on each card, red circles only around News and Orders
+
 ## 5. Questions for the user
 
-1. Which session builds the video?
+1. ~~Which session builds the video?~~ Answered on 30 December: the session that wrote the first version. If it is closed, resume it or
+   ask the user before another session goes on
 2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
 3. Are the DRAFT words right?
