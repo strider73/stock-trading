@@ -1,7 +1,7 @@
 # Introduction video: update plan
 
 Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
-**The first complete video in chalk style is built: 12 scenes, 3 min 22 s. The user has not judged it yet.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+**The chalk video has 12 scenes, about 4 minutes. The user's last feedback for version 1 is built in (30 December). Now the user checks it again.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
 
 The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
@@ -145,27 +145,28 @@ In the folder `trading-bot-video`:
 | Scene | Starts at | Content | Code |
 |---|---|---|---|
 | 1 | 0:00 | Title: Hands-Off Trader | `Opening.tsx` |
-| 2 | 0:07 | The four parts | `Opening.tsx` |
-| 3 | 0:19 | The 11 skill cards | `ChalkTest.tsx` |
-| 4 | 0:35 | n8n wakes the Raspberry Pi | `Opening.tsx` |
-| 5 | 0:42 | Scan: 5,900 stocks become 10 | `Opening.tsx` |
-| 6 | 0:51 | News: OK or SKIP | `News.tsx` |
-| 7 | 1:17 | Two kinds of numbers | `Trade.tsx` |
-| 8 | 1:53 | The box and the breakout | `Trade.tsx` |
-| 9 | 2:05 | 10,000 replays and the odds | `Trade.tsx` |
-| 10 | 2:40 | Three ways out | `Trade.tsx` |
-| 11 | 2:57 | The result email | `Closing.tsx` |
-| 12 | 3:14 | The whole bot in one row | `Closing.tsx` |
+| 2 | 0:09 | The four parts | `Opening.tsx` |
+| 3 | 0:21 | The 11 skill cards | `ChalkTest.tsx` |
+| 4 | 0:37 | n8n wakes the Raspberry Pi | `Opening.tsx` |
+| 5 | 0:44 | Scan: 5,900 stocks become 10 | `Opening.tsx` |
+| 6 | 0:53 | News: OK or SKIP | `News.tsx` |
+| 7 | 1:18 | Two kinds of numbers | `Trade.tsx` |
+| 8 | 1:54 | The box and the breakout | `Trade.tsx` |
+| 9 | 2:09 | 10,000 replays and the odds | `Trade.tsx` |
+| 10 | 2:58 | Three ways out | `Trade.tsx` |
+| 11 | 3:20 | The result email | `Closing.tsx` |
+| 12 | 3:41 | The whole bot in one row | `Closing.tsx` |
 
 Next steps:
 
 - [x] All 12 scenes built with the Mac voice
-- [ ] The user watches the video and names the scenes to change. All words are still a DRAFT by Claude
+- [x] Feedback of the user built in: name Hands-Off Trader (scene 1), buying, selling and review each start with a clear page and end with "done" (scenes 9 to 11), the simulation leads to the odds (8, 9), questions on the blog page (12). Version before it: `out/video-before-feedback.mp4`
+- [ ] The user checks the video again. The words are still a DRAFT by Claude
 - [ ] The user records their voice, once, with the final words from `words.md` (`voice.md` and `script.md` are old)
 - [ ] Final MP4. Publish only after the user's yes, and only when the result email really works
 
 ## 7. Questions for the user
 
 1. Which scenes must change?
-2. The video is 3 min 22 s long, not 2.5 minutes as guessed. OK, or cut something?
+2. The video is about 4 minutes long. OK, or cut something?
 3. Are the DRAFT words right?
