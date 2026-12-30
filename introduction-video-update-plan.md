@@ -1,7 +1,7 @@
 # Introduction video: update plan
 
 Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
-**Built so far: only the chalkboard test clip (part 4).** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+**Built so far: only the chalkboard test clip (part 5).** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
 
 The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
@@ -10,7 +10,7 @@ The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 - Folder: `trading-bot-video`, next to this project. Tool: Remotion (code becomes an MP4). The folder has no git
 - `out/intro.mp4`: second version, 101 seconds, Mac test voice, subtitles, light style. `out/intro-v1.mp4`: first version, 79 seconds
 - `voice.md`: text for the user's own voice, scenes 1 to 6. `script.md`: scenes 5 to 13, words not checked with the user yet
-- Only one session at a time edits this folder. Ask the user which one
+- Only one session edits this folder: the one that wrote the first version. The user closed all other sessions on 30 December
 
 ## 2. What the video must explain
 
@@ -117,25 +117,34 @@ What we know about the plugin: compared with the author's version (commit 3d0f4e
 | 2 | Move the odds limit and the target (2R) from the code to `config.json`, so that they are real settings | Idea by Claude, needs a yes |
 | 3 | Earnings and Congress | DECIDED: stay unused, they are for long-term investing. The day of an earnings report stays in the news check |
 
-### The chalkboard test clip: built on 30 December, waiting for the user's OK
+## 5. The chalkboard test clip
 
-- Result: `out/chalk-test.mp4`, 15 seconds. Code: `src/chalk.tsx` (the style, for all scenes) and `src/ChalkTest.tsx` (the clip)
-- Making it took 3 min 40 s. Before the whole video is made in this style, make the chalk effect faster
+Built on 30 December, waiting for the user's OK: `out/chalk-test.mp4`, 15 seconds, Mac test voice.
 
-- Content: part 3.1, 12 to 15 seconds, Mac test voice. A new composition and new files in `trading-bot-video`, `out/chalk-test.mp4`.
-  Leave `out/intro.mp4` as it is
-- Voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
-  Python now runs seven. Two needed a person to decide: news and orders. Now the bot does both, alone."
-  **"Seven" is wrong, the clip must be changed:** it is 8, because `bot/news_check.py` runs the `news.py` of the plugin too.
-  New DRAFT: "Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
-  The News card then belongs to Python and Claude. The scene of the 11 skills in `out/intro.mp4` has the same mistake
-  Sound files: `public/voice/mac/chalk-0.wav` to `chalk-4.wav`
-- Look, Claude's idea: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
+- Code: `src/chalk.tsx` (the style, for all scenes) and `src/ChalkTest.tsx` (the clip). Voice: `public/voice/mac/chalk-0.wav` to `chalk-4.wav`
+- Look: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
   one coloured drawing and one coloured bar on each card, red circles only around News and Orders
+- **Mistake in it: "Python now runs seven" must be eight.** `bot/news_check.py` runs the `news.py` of the plugin too.
+  The same mistake is in `voice.md` (text 3) and in the 11 skills scene of `out/intro.mp4`
+- New voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
+  Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
+- The News card then belongs to both: Python collects, Claude decides
 
-## 5. Questions for the user
+## 6. Order of work
 
-1. ~~Which session builds the video?~~ Answered on 30 December: the session that wrote the first version. If it is closed, resume it or
-   ask the user before another session goes on
+- [x] Chalkboard test clip
+- [ ] Correct the clip: eight instead of seven, News card "Python + Claude"
+- [ ] The user says yes or no to the style and the speed
+- [ ] Make the chalk effect faster. The clip of 15 seconds took 3 min 40 s
+- [ ] Finish all words with the user, scene by scene, in one file. `voice.md` and `script.md` are both older than this plan
+- [ ] Build the scenes in chalk style, in the order of part 3: cards, news, two kinds of numbers, replays and odds, result email.
+      Then change the old scenes to the same style: title, four parts, Pi and n8n, 5,900 dots, breakout, the three endings, last row
+- [ ] The user watches the whole video with the Mac voice and corrects it
+- [ ] The user records their voice, once, with the final words
+- [ ] Final MP4. Publish only after the user's yes, and only when the result email really works
+
+## 7. Questions for the user
+
+1. Is the chalkboard style right? Is the speed of the cards right?
 2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
 3. Are the DRAFT words right?
