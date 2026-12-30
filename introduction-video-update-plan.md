@@ -84,7 +84,20 @@ Explain breakout, stop, 1R and target here, briefly, with one example and the sa
 - It is 10,000 replays, not 50,000
 - The limit "average above zero" can be changed, but it is in the code (`bot/trade.py`), not in `config.json`
 
-### 3.5 Style and voice
+### 3.5 New scene after the sale: the daily result by email (DECIDED, "very important part")
+
+- When: 16:05 in New York, 5 minutes after the market closes. In Melbourne that is 8:05 the next morning
+- What happens (FACT, from the code): n8n starts `bot/report.py` on the Pi. Python collects the trades of the day, checks every
+  decision against the real price, and writes the day into the history (`decisions.jsonl`, `history.csv`). n8n sends the email. No AI in it
+- Picture: the day closes, the results fall into a log book, one new line appears, an envelope flies from the Pi to a phone at 8:05
+- Example, the real day of 29 December: 5 signals, 1 bought (CSCO), +$22.28 virtual, 3 decisions right, 2 wrong
+- DRAFT for the screen: "8:05 in the morning: the result is in my inbox."
+- DRAFT for the voice: "After the market closes, the bot writes down the day, and checks if its decisions were right. At eight in the
+  morning in Melbourne, the result arrives by email."
+- The last scene (all steps in one row) gets this step too: n8n, "emails the result"
+- Before the video is published: the email must really work. In the night of 29 December both emails failed (Gmail connection in n8n)
+
+### 3.6 Style and voice
 
 - More contrast and colour (DECIDED): like the user's screenshot. Dark chalkboard, chalk letters, coloured drawings, red circles. No hand, no logo of others. One short clip first, as a test
 - The user's own voice replaces the Mac voice (DECIDED). No recording yet
