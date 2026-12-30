@@ -140,6 +140,7 @@ In the folder `trading-bot-video`:
 
 - `python3 make-video.py 7` makes scene 7 again (15 to 65 seconds) and joins the video: `out/video.mp4`. More numbers are possible
 - `words.md`: all words. `src/scenes.tsx`: the list of the scenes. The number is shown in the top right corner
+- To look at single scenes without making an MP4: the app "Remotion Studio" in the Applications folder of the Mac (made on 30 December)
 - `python3 make-video.py final` makes all scenes without the number: `out/final.mp4`
 
 | Scene | Starts at | Content | Code |
