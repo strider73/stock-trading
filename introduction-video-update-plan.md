@@ -1,7 +1,7 @@
 # Introduction video: update plan
 
 Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
-**Nothing in this plan is built yet.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+**Built so far: only the chalkboard test clip (part 4).** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
 
 The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
@@ -115,7 +115,10 @@ What we know about the plugin: compared with the author's version (commit 3d0f4e
 | 2 | Move the odds limit and the target (2R) from the code to `config.json`, so that they are real settings | Idea by Claude, needs a yes |
 | 3 | Earnings and Congress | DECIDED: stay unused, they are for long-term investing. The day of an earnings report stays in the news check |
 
-### Next step: the chalkboard test clip (approved by the user on 30 December, not built yet)
+### The chalkboard test clip: built on 30 December, waiting for the user's OK
+
+- Result: `out/chalk-test.mp4`, 15 seconds. Code: `src/chalk.tsx` (the style, for all scenes) and `src/ChalkTest.tsx` (the clip)
+- Making it took 3 min 40 s. Before the whole video is made in this style, make the chalk effect faster
 
 - Content: part 3.1, 12 to 15 seconds, Mac test voice. A new composition and new files in `trading-bot-video`, `out/chalk-test.mp4`.
   Leave `out/intro.mp4` as it is
