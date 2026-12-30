@@ -46,14 +46,31 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 
 **First: is a public number wrong?**
 
-- [ ] Session 1 counts **5 signals** on 28 December. The blog, the Notion note and the post for the university say **3** (META, PLTR, AMZN) and "the other 5 stocks had no breakout". Session 3 says 3 signals reached the odds check, so 2 may have been dropped before it. Look at the log on the Pi, then correct all three places, **needs a yes**
+- [x] Checked in the log of 28 December: both numbers are right. The bot watched 8 stocks, 3 broke out (META, PLTR, AMZN), 5 did not. The other 2 signals are AVGO and CRWV: skipped before the open because of news, they broke out later
+- [ ] Add that sentence to the blog and the Notion note, **needs a yes**. The post for the university was not checked
+
+**Finding of 30 December: the bot can miss important news** (all sessions, nothing changed in the bot yet)
+
+- Yahoo Finance is the only news source. It gave at most 20 headlines per stock (4 stocks tested, and 2 days of logs). Our own limit of 25 (`MAX_HEADLINES` in `bot/news_check.py`) is never reached
+- For a stock with much news that is too short: the META headlines went back 4.7 hours, STX 4 days. From the close to the check at 9:03 it is 17 hours. An earnings report, a lawsuit or a halt from last evening can be gone from the list
+- Claude cannot notice it: nothing tells it that older headlines are missing. No headline means OK (`bot/news/rules.md`)
+- The news is checked once, at about 9:03. The bot buys until 15:30
+- No case found yet where the bot really missed something
+- [ ] Choose a solution together, **needs a yes**. Ideas, none tested: the SEC company filings (the plugin's `news.py` can read them, we switched them off with `--no-sec`; the SEC wants a name and an email address), an earnings calendar, or collecting the headlines several times between the close and 9:03
+
+**Decided on 30 December: the skills Earnings (`trader-analyst`) and Congress (`trader-pelosi`) stay unused.** They are for long-term investing, the bot trades within one day. The day of an earnings report still matters and stays in the news check
 
 **Then: the intro video** (short, for people who know nothing about the project)
 
 - [x] Tool decided on 30 December: Remotion, in its own folder `trading-bot-video` next to this one. First full version made: 13 scenes, 79 seconds, test voice of the Mac. Not approved yet: words, style, final voice
-- [ ] Go through the words of the 13 scenes line by line. They are a draft by Claude, not approved. Saved in Claude's memory for this project: `intro-video-plan.md`
-- [ ] One or two still pictures for the style, then the animation. 16:9, about 85 seconds
-- [ ] It must show: n8n starts, Python scans, Claude says OK or SKIP, the 10,000 replays, and all three endings: target, stop, end of day
+- [x] Second version made by another session: 101 seconds, with subtitles, the four parts and the 11 skills
+- [ ] Changes from the user's first review. Before building: only one session edits the video folder
+  - 11 cards, each with a very short text. Earnings and Congress get an X: "For long-term investing. Not for day trading."
+  - News: show example headlines from Yahoo, and how Claude compares them with the SKIP rules. Real examples of 29 December: ORCL SKIP, STX OK
+  - New scene before the market opens: fixed settings (most to lose per trade and per day) and the numbers that are new every day (range high and low, stop, 1R, target), with breakout and stop explained
+  - Replays and odds must be connected: the 10,000 lines become the bar, and the bar decides. Real examples: META -0.12R no trade, CSCO +0.08R bought. The old "good odds" bar was made up. The limit (average above zero) is in `trade.py`, not in `config.json`
+- [ ] More contrast and colour: chalkboard style, dark board, coloured chalk, red circles. First one clip as a test
+- [ ] The user's own voice: text in `voice.md` in the video folder. No recording yet
 
 **Study, step by step together**
 

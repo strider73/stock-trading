@@ -71,6 +71,8 @@ Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2
 
 ## Known problems, not fixed
 
+- News check: Yahoo gives only about 20 headlines per stock, and it is the only source. For a stock with much news they go
+  back only a few hours, so an earnings report of last evening can be missed. Details: `tomorrow.md`, session 2.
 - Early-close days: a 12:00 entry cutoff becomes 09:00 (`trader-risk`), and the "flat by close" alert rings at
   09:55 instead of 12:55 (`trader-alerts`). Next early close: 2027-11-26.
 - `trader-scanner`: a full-market `orb` scan took 19 minutes on 2026-12-26 (`SKILL.md` says about 4). Use a short list.
