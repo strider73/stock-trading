@@ -19,7 +19,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `trader-bot-sequence.excalidraw` | **Chart 2, Sequence:** what happens next. No setting values here, they belong in chart 1 |
 | `trader-bot-interaction.bpmn` | **Chart 3, Interaction (Camunda):** who does what. Same step names as chart 2 |
 | `trading-numbers.md` | All numbers of the 11 skills and the bot: value, how it is made, where it is set (Korean with English trading terms) |
-| `introduction-video-update-plan.md` | Plan of 2026-12-30: changes to the introduction video, and updates of the bot and the plugin. Nothing built yet |
+| `introduction-video-update-plan.md` | Plan of 2026-12-30: changes to the introduction video, and updates of the bot and the plugin. Built so far: a chalkboard test clip. The video itself is in the folder `trading-bot-video` next to this one |
 | `news-skill-upgrade-plan.md` | Plan of 2026-12-30: more news sources, because Yahoo gives only about 20 headlines per stock. Nothing built yet |
 | `bot/` | Bot version 1: `run.sh` and `short_list.py` (scan, short list, email text). `trade.py` = trading program, **dry run** while `send_orders` is off, `broker.py` = order code for the Alpaca paper account, `news_check.py` + `news/` = news check by one disposable Claude (image `claude-trading`, no tools), its rules are in `news/rules.md`. `report.py` = result of the day for the email, `test_*.py` = tests. Copied by hand to `~/trading-bot/` on Pi 1, next to the scripts from the skills and `config.json` |
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |

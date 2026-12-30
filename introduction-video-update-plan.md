@@ -50,7 +50,9 @@ same skills as the strategy of an autonomous bot. Three things changed:
 ### 3.2 News: show what the AI does
 
 - Show example headlines, then Claude comparing them with our 6 SKIP rules, then the reason, then the stamp OK or SKIP
-- Real examples of 29 December: ORCL "Major customer OpenAI reportedly missed targets" = SKIP. STX "Only analysis and news about peers, nothing bad" = OK
+- Real examples of 29 December. Headline and reason are two different things, never show a reason as a headline:
+  - ORCL = SKIP. Headline: "Oracle (ORCL), Why Is The Stock Getting Attention Now?". Claude's reason: "Major customer OpenAI reportedly missed targets, pulling stock lower"
+  - STX = OK. No single headline decided it (3 were read). Claude's reason: "Only analysis and news about peers, nothing bad"
 - Correct words: Yahoo Finance is the only source today. Claude reads headlines and short summaries, not whole articles
 - **Say in the video that this part will be upgraded (DECIDED).** DRAFT for the screen: "Next upgrade: more news sources."
   DRAFT for the voice: "Today the bot reads one news source. More sources are the next upgrade."
@@ -101,7 +103,7 @@ Explain breakout, stop, 1R and target here, briefly, with one example and the sa
 ### 3.6 Style and voice
 
 - More contrast and colour (DECIDED): like the user's screenshot. Dark chalkboard, chalk letters, coloured drawings, red circles. No hand, no logo of others. One short clip first, as a test
-- The user's own voice replaces the Mac voice (DECIDED). No recording yet
+- The user's own voice replaces the Mac voice (DECIDED). No recording yet: first finish the words, `voice.md` is older than this plan
 - The user likes the 5,900 dots that become 10 cards. Keep them
 
 ## 4. Update plan for the bot and the plugin
@@ -124,6 +126,9 @@ What we know about the plugin: compared with the author's version (commit 3d0f4e
   Leave `out/intro.mp4` as it is
 - Voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
   Python now runs seven. Two needed a person to decide: news and orders. Now the bot does both, alone."
+  **"Seven" is wrong, the clip must be changed:** it is 8, because `bot/news_check.py` runs the `news.py` of the plugin too.
+  New DRAFT: "Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
+  The News card then belongs to Python and Claude. The scene of the 11 skills in `out/intro.mp4` has the same mistake
   Sound files: `public/voice/mac/chalk-0.wav` to `chalk-4.wav`
 - Look, Claude's idea: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
   one coloured drawing and one coloured bar on each card, red circles only around News and Orders

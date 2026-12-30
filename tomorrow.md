@@ -62,7 +62,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 
 **Then: the intro video** (short, for people who know nothing about the project)
 
-- [x] Tool decided on 30 December: Remotion, in its own folder `trading-bot-video` next to this one. First full version made: 13 scenes, 79 seconds, test voice of the Mac. Not approved yet: words, style, final voice
+- [x] Tool decided on 30 December: Remotion, in its own folder `trading-bot-video` next to this one. Second version made: 101 seconds, subtitles, test voice of the Mac. Next changes: `introduction-video-update-plan.md`. Not approved yet: words, style, final voice
 - [x] Second version made by another session: 101 seconds, with subtitles, the four parts and the 11 skills
 - [ ] Changes from the user's first review: `introduction-video-update-plan.md`. Before building: only one session edits the video folder
 - [ ] More contrast and colour: chalkboard style, dark board, coloured chalk, red circles. First one clip as a test
