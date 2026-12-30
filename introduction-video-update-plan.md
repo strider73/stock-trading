@@ -7,7 +7,7 @@ The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
 ## 1. Where the video is now
 
-- Folder: `trading-bot-video`, next to this project. Tool: Remotion (code becomes an MP4). The folder has no git
+- Folder: `AI-video-creation`, next to this project. Tool: Remotion (code becomes an MP4). Local git since 30 December (old folder name: trading-bot-video)
 - `out/intro.mp4`: second version, 101 seconds, Mac test voice, subtitles, light style. `out/intro-v1.mp4`: first version, 79 seconds
 - `voice.md`: text for the user's own voice, scenes 1 to 6. `script.md`: scenes 5 to 13, words not checked with the user yet
 - Only one session edits this folder: the one that wrote the first version. The user closed all other sessions on 30 December
@@ -136,7 +136,7 @@ Built and corrected on 30 December: `out/chalk-test.mp4`, 16 seconds, Mac test v
 
 **Every scene has a number. A change is always "scene N: ...", and only that scene is made again, never the whole video.**
 
-In the folder `trading-bot-video`:
+In the folder `AI-video-creation`:
 
 - `python3 make-video.py 7` makes scene 7 again (15 to 65 seconds) and joins the video: `out/video.mp4`. More numbers are possible
 - `words.md`: all words. `src/scenes.tsx`: the list of the scenes. The number is shown in the top right corner
