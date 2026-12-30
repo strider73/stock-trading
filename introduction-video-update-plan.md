@@ -119,23 +119,23 @@ What we know about the plugin: compared with the author's version (commit 3d0f4e
 
 ## 5. The chalkboard test clip
 
-Built on 30 December, waiting for the user's OK: `out/chalk-test.mp4`, 15 seconds, Mac test voice.
+Built and corrected on 30 December: `out/chalk-test.mp4`, 16 seconds, Mac test voice. **The user likes the chalkboard style (DECIDED).**
 
 - Code: `src/chalk.tsx` (the style, for all scenes) and `src/ChalkTest.tsx` (the clip). Voice: `public/voice/mac/chalk-0.wav` to `chalk-4.wav`
 - Look: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
   one coloured drawing and one coloured bar on each card, red circles only around News and Orders
-- **Mistake in it: "Python now runs seven" must be eight.** `bot/news_check.py` runs the `news.py` of the plugin too.
-  The same mistake is in the 11 skills scene of `out/intro.mp4`. `voice.md` is already corrected
-- New voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
+- Corrected: Python runs eight skills, not seven. `bot/news_check.py` runs the `news.py` of the plugin too.
+  The old mistake is still in the 11 skills scene of `out/intro.mp4`. `voice.md` is already corrected
+- Voice in the clip, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
   Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
 - The News card then belongs to both: Python collects, Claude decides
 
 ## 6. Order of work
 
 - [x] Chalkboard test clip
-- [ ] Correct the clip: eight instead of seven, News card "Python + Claude"
-- [ ] The user says yes or no to the style and the speed
-- [ ] Make the chalk effect faster. The clip of 15 seconds took 3 min 40 s
+- [x] Clip corrected: eight instead of seven, News card "Python + Claude"
+- [x] The user likes the style. The speed is not confirmed yet
+- [x] Chalk effect faster: the clip takes 47 s instead of 3 min 40 s. The empty board is now a picture, `public/board.png`
 - [ ] Finish all words with the user, scene by scene, in one file. `voice.md` and `script.md` are both older than this plan
 - [ ] Build the scenes in chalk style, in the order of part 3: cards, news, two kinds of numbers, replays and odds, result email.
       Then change the old scenes to the same style: title, four parts, Pi and n8n, 5,900 dots, breakout, the three endings, last row
@@ -145,6 +145,6 @@ Built on 30 December, waiting for the user's OK: `out/chalk-test.mp4`, 15 second
 
 ## 7. Questions for the user
 
-1. Is the chalkboard style right? Is the speed of the cards right?
+1. Is the speed of the cards right?
 2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
 3. Are the DRAFT words right?
