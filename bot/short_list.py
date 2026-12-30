@@ -71,7 +71,7 @@ def main(a):
         "<p>Scanned {:,} stocks ({} without data), prices up to {}. {} matched a pattern, {} of them show strength.</p>".format(
             w["universe"], w["failed"], html.escape(w["as_of"]), len(w["hits"]), strong)
         + early + late + "<table border=1 cellpadding=6 style='border-collapse:collapse'><tr><th></th><th>Stock</th><th>Last close</th><th>Pattern</th></tr>"
-        + rows + "</table><p>A pattern is not a reason to buy. No order was placed.</p>")
+        + rows + "</table><p>A pattern is not a reason to buy.</p>")
 
 
 if __name__ == "__main__":
