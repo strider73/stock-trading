@@ -1,7 +1,7 @@
 # Introduction video: update plan
 
 Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
-**Built so far, in chalk style: the 11 cards (part 5) and the news scene.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+**The first complete video in chalk style is built: 12 scenes, 3 min 22 s. The user has not judged it yet.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
 
 The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
@@ -132,22 +132,40 @@ Built and corrected on 30 December: `out/chalk-test.mp4`, 16 seconds, Mac test v
   Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
 - The News card then belongs to both: Python collects, Claude decides
 
-## 6. Order of work
+## 6. How we change the video (DECIDED by the user on 30 December)
 
-- [x] Chalkboard test clip
-- [x] Clip corrected: eight instead of seven, News card "Python + Claude"
-- [x] The user likes the style and the speed
-- [x] Chalk effect faster: the clip takes 47 s instead of 3 min 40 s. The empty board is now a picture, `public/board.png`
-- [ ] Finish all words with the user, scene by scene, in one file: `words.md` in the video folder, then `python3 make-words.py`.
-      So far it holds the news scene. `voice.md` and `script.md` are older than this plan
-- [ ] Build the scenes in chalk style, in the order of part 3: cards (done), news (done, waits for the OK), two kinds of numbers, replays and odds, result email.
-      Then change the old scenes to the same style: title, four parts, Pi and n8n, 5,900 dots, breakout, the three endings, last row
-- [ ] The user watches the whole video with the Mac voice and corrects it
-- [ ] The user records their voice, once, with the final words
+**Every scene has a number. A change is always "scene N: ...", and only that scene is made again, never the whole video.**
+
+In the folder `trading-bot-video`:
+
+- `python3 make-video.py 7` makes scene 7 again (15 to 65 seconds) and joins the video: `out/video.mp4`. More numbers are possible
+- `words.md`: all words. `src/scenes.tsx`: the list of the scenes. The number is shown in the top right corner
+- `python3 make-video.py final` makes all scenes without the number: `out/final.mp4`
+
+| Scene | Starts at | Content | Code |
+|---|---|---|---|
+| 1 | 0:00 | Title | `Opening.tsx` |
+| 2 | 0:07 | The four parts | `Opening.tsx` |
+| 3 | 0:19 | The 11 skill cards | `ChalkTest.tsx` |
+| 4 | 0:35 | n8n wakes the Raspberry Pi | `Opening.tsx` |
+| 5 | 0:42 | Scan: 5,900 stocks become 10 | `Opening.tsx` |
+| 6 | 0:51 | News: OK or SKIP | `News.tsx` |
+| 7 | 1:17 | Two kinds of numbers | `Trade.tsx` |
+| 8 | 1:53 | The box and the breakout | `Trade.tsx` |
+| 9 | 2:05 | 10,000 replays and the odds | `Trade.tsx` |
+| 10 | 2:40 | Three ways out | `Trade.tsx` |
+| 11 | 2:57 | The result email | `Closing.tsx` |
+| 12 | 3:14 | The whole bot in one row | `Closing.tsx` |
+
+Next steps:
+
+- [x] All 12 scenes built with the Mac voice
+- [ ] The user watches the video and names the scenes to change. All words are still a DRAFT by Claude
+- [ ] The user records their voice, once, with the final words from `words.md` (`voice.md` and `script.md` are old)
 - [ ] Final MP4. Publish only after the user's yes, and only when the result email really works
 
 ## 7. Questions for the user
 
-1. Is the news scene right?
-2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
+1. Which scenes must change?
+2. The video is 3 min 22 s long, not 2.5 minutes as guessed. OK, or cut something?
 3. Are the DRAFT words right?
