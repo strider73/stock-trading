@@ -91,8 +91,8 @@ start of the trading program rehearsed on the Pi with orders off. Session 1 chec
 
 **Then: small wrong texts, needs a yes**
 
-- [ ] The 1:00 email ends with "No order was placed", also when orders are on. One line in `bot/short_list.py`, then copy it to the Pi
-- [ ] The n8n workflow is still called "practice run", but orders are on. Only the name changes
+- [x] The sentence "No order was placed" is removed from the 1:00 email (`bot/short_list.py`), all 55 tests passed, copied to the Pi
+- [x] The n8n workflow is renamed to "Trading bot: daily scan and paper trading - Mon-Fri 9am New York". Only the name changed
 
 **Later, needs a yes** (from the notes in Claude's memory, not in the parts of sessions 1 and 2)
 
