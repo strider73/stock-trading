@@ -1,4 +1,6 @@
-# Stock Trading Project
+# Hands-Off Trader (stock trading project)
+
+The name of the project is **Hands-Off Trader** (user, 2026-12-30). The folder and the GitHub repository are still called `stock-trading`.
 
 Read this first. It is the shared progress file for every Claude session in this folder.
 Update "Progress" and "Next steps" when a step is finished, then commit.
@@ -25,7 +27,7 @@ Update "Progress" and "Next steps" when a step is finished, then commit.
 | `trader/` | Settings (`config.json`) and practice trades. Ignored by git |
 
 Notion note: https://app.notion.com/p/44493b066f978187bda0c169970d7d88 (introduction, the three charts, the skill, status)
-Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2026-12-29; later changes in Notion do not reach it by themselves)
+Blog: https://wp.travel-tube.com/ai-trading-bot/ (made from the Notion note on 2026-12-29, new name on 2026-12-30, its status part is still from 2026-12-29; later changes in Notion do not reach it by themselves)
 
 ## Progress (2026-12-29)
 

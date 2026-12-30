@@ -144,7 +144,7 @@ In the folder `trading-bot-video`:
 
 | Scene | Starts at | Content | Code |
 |---|---|---|---|
-| 1 | 0:00 | Title | `Opening.tsx` |
+| 1 | 0:00 | Title: Hands-Off Trader | `Opening.tsx` |
 | 2 | 0:07 | The four parts | `Opening.tsx` |
 | 3 | 0:19 | The 11 skill cards | `ChalkTest.tsx` |
 | 4 | 0:35 | n8n wakes the Raspberry Pi | `Opening.tsx` |
