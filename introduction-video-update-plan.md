@@ -125,7 +125,7 @@ Built on 30 December, waiting for the user's OK: `out/chalk-test.mp4`, 15 second
 - Look: letters Permanent Marker and Patrick Hand (Google Fonts), 4 x 3 grid with 11 cards, the reason for the X in the 12th place,
   one coloured drawing and one coloured bar on each card, red circles only around News and Orders
 - **Mistake in it: "Python now runs seven" must be eight.** `bot/news_check.py` runs the `news.py` of the plugin too.
-  The same mistake is in `voice.md` (text 3) and in the 11 skills scene of `out/intro.mp4`
+  The same mistake is in the 11 skills scene of `out/intro.mp4`. `voice.md` is already corrected
 - New voice, DRAFT: "The plugin has eleven skills, made for a person with Claude Code. Two are for long-term investing. We don't need them.
   Python now runs eight. For news, a disposable Claude makes the decision. For orders, the bot has its own code."
 - The News card then belongs to both: Python collects, Claude decides
