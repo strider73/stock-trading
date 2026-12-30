@@ -1,7 +1,7 @@
 # Introduction video: update plan
 
 Summary of the talk between the user and Claude on 30 December 2026, for every session of this project.
-**Built so far: only the chalkboard test clip (part 5).** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
+**Built so far, in chalk style: the 11 cards (part 5) and the news scene.** Marks: DECIDED = the user said so. DRAFT = Claude's words, not approved. GUESS = not checked.
 
 The news part of the bot has its own plan: `news-skill-upgrade-plan.md`.
 
@@ -57,6 +57,8 @@ same skills as the strategy of an autonomous bot. Three things changed:
 - **Say in the video that this part will be upgraded (DECIDED).** DRAFT for the screen: "Next upgrade: more news sources."
   DRAFT for the voice: "Today the bot reads one news source. More sources are the next upgrade."
 - The whole Docker box with Claude is thrown away, not only the word "Claude"
+- **Built on 30 December, waiting for the user's OK:** `out/news-test.mp4`, 26 seconds. Code: `src/News.tsx`. It shows the real list of
+  29 December: 6 OK, 4 SKIP. The rules on the screen are a short form of `bot/news/rules.md`
 
 ### 3.3 New scene before "The market opens": two kinds of numbers
 
@@ -134,10 +136,11 @@ Built and corrected on 30 December: `out/chalk-test.mp4`, 16 seconds, Mac test v
 
 - [x] Chalkboard test clip
 - [x] Clip corrected: eight instead of seven, News card "Python + Claude"
-- [x] The user likes the style. The speed is not confirmed yet
+- [x] The user likes the style and the speed
 - [x] Chalk effect faster: the clip takes 47 s instead of 3 min 40 s. The empty board is now a picture, `public/board.png`
-- [ ] Finish all words with the user, scene by scene, in one file. `voice.md` and `script.md` are both older than this plan
-- [ ] Build the scenes in chalk style, in the order of part 3: cards, news, two kinds of numbers, replays and odds, result email.
+- [ ] Finish all words with the user, scene by scene, in one file: `words.md` in the video folder, then `python3 make-words.py`.
+      So far it holds the news scene. `voice.md` and `script.md` are older than this plan
+- [ ] Build the scenes in chalk style, in the order of part 3: cards (done), news (done, waits for the OK), two kinds of numbers, replays and odds, result email.
       Then change the old scenes to the same style: title, four parts, Pi and n8n, 5,900 dots, breakout, the three endings, last row
 - [ ] The user watches the whole video with the Mac voice and corrects it
 - [ ] The user records their voice, once, with the final words
@@ -145,6 +148,6 @@ Built and corrected on 30 December: `out/chalk-test.mp4`, 16 seconds, Mac test v
 
 ## 7. Questions for the user
 
-1. Is the speed of the cards right?
+1. Is the news scene right?
 2. GUESS: with all changes the video is about 2.5 minutes long. OK, or cut something?
 3. Are the DRAFT words right?
