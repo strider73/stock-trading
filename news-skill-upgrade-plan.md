@@ -54,7 +54,3 @@ It did not have the OpenAI story that made Claude skip ORCL.
 - Take past days on which a listed company reported earnings, and count how often each source shows the report at 9:03
 - After some weeks: how many decisions did the new source change, and were they right? (`news-log.jsonl`, `news-results.jsonl`)
 - Tests in `bot/test_news_check.py` first, then the bot on the Pi. Not during market hours
-
-## 6. In the introduction video
-
-The video says that the news part is the next upgrade. See `introduction-video-update-plan.md`, part 3.2.

@@ -42,7 +42,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 - [ ] Network cable for the Pi. On 29 December the Mac could not reach it directly, the bot was fine
 - [ ] After about 4 weeks: history into PostgreSQL
 
-## Session 2: numbers, charts, blog and intro video
+## Session 2: numbers, charts and blog
 
 **First: is a public number wrong?**
 
@@ -59,14 +59,6 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 - [ ] Choose a solution together, **needs a yes**. Sources tested and the steps: `news-skill-upgrade-plan.md`
 
 **Decided on 30 December: the skills Earnings (`trader-analyst`) and Congress (`trader-pelosi`) stay unused.** They are for long-term investing, the bot trades within one day. The day of an earnings report still matters and stays in the news check
-
-**Then: the intro video** (short, for people who know nothing about the project)
-
-- [x] Tool decided on 30 December: Remotion, in its own folder `AI-video-creation` next to this one. Second version made: 101 seconds, subtitles, test voice of the Mac. Next changes: `introduction-video-update-plan.md`. Not approved yet: words, style, final voice
-- [x] Second version made by another session: 101 seconds, with subtitles, the four parts and the 11 skills
-- [ ] Changes from the user's first review: `introduction-video-update-plan.md`. Before building: only one session edits the video folder
-- [ ] More contrast and colour: chalkboard style, dark board, coloured chalk, red circles. First one clip as a test
-- [ ] The user's own voice: text in `voice.md` in the video folder. No recording yet
 
 **Study, step by step together**
 
@@ -101,3 +93,16 @@ start of the trading program rehearsed on the Pi with orders off. Session 1 chec
 - [ ] Post in the university forum. First correct the number of signals (session 2)
 - [ ] Save the rone video as Case 10 in `trading-skills-study.md`. Split that file first, it is too long
 - [ ] Put the n8n workflow on GitHub, without the email address
+
+## Update plan for the bot and the plugin
+
+From the old video plan of 30 December. The video is now its own project, `AI-video-creation`.
+
+What we know about the plugin: compared with the author's version (commit 3d0f4ef), only the risk check is changed (one bug fix of
+26 December). The bot runs scripts of 8 of the 11 skills.
+
+| # | Update | Status |
+|---|---|---|
+| 1 | More news sources | See `news-skill-upgrade-plan.md`. Needs a yes |
+| 2 | Move the odds limit and the target (2R) from the code to `config.json`, so that they are real settings | Idea by Claude, needs a yes |
+| 3 | Earnings and Congress | DECIDED: stay unused, they are for long-term investing. The day of an earnings report stays in the news check |
