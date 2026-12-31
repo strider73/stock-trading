@@ -47,7 +47,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 **First: is a public number wrong?**
 
 - [x] Checked in the log of 28 December: both numbers are right. The bot watched 8 stocks, 3 broke out (META, PLTR, AMZN), 5 did not. The other 2 signals are AVGO and CRWV: skipped before the open because of news, they broke out later
-- [ ] Add that sentence to the blog and the Notion note, **needs a yes**. The post for the university was not checked
+- [x] That sentence is in the Notion note and on the blog (31 December). The post for the university was not checked
 
 **Finding of 30 December: the bot can miss important news** (all sessions, nothing changed in the bot yet)
 
@@ -68,7 +68,7 @@ Then write in each one: "You are session 1 (2, 3). Read tomorrow.md and start wi
 **Later, needs a yes**
 
 - [ ] Test other settings on past data, one at a time, on two different periods: target 1R or 1.5R, stop at the range low, 30-minute range, volume check, odds limit
-- [ ] Update the blog after the first night: https://wp.travel-tube.com/ai-trading-bot/. Changes in the Notion note do not reach it by themselves
+- [x] Blog updated on 31 December, after two nights: https://wp.travel-tube.com/ai-trading-bot/. Changes in the Notion note do not reach it by themselves
 - [ ] Add the bot to the blog menu, under Blog, AI
 - [ ] Push the open commits to GitHub
 
